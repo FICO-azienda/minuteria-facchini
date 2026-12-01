@@ -261,6 +261,66 @@
     }
   },
   {
+    "id": "settori/vigili-del-fuoco",
+    "src": "stock/masters/stock_firefighters-hose-night-fire_unsplash-RZbqJzwb_74.jpg",
+    "alt": "Due vigili del fuoco con autorespiratore e casco manovrano una lancia antincendio dentro un edificio in fiamme",
+    "origin": "illustrativa",
+    "focus": "35% 55%",
+    "credit": "Ulises Escobar su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/RZbqJzwb_74",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
+    "id": "settori/esercito",
+    "src": "stock/masters/stock_alpine-troops-gear-crop_unsplash-8BKWXa34czc.jpg",
+    "alt": "Militari di montagna in mimetica con corde, imbracature e moschettoni",
+    "origin": "illustrativa",
+    "focus": "55% 55%",
+    "credit": "Thibault Lam Tran su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/8BKWXa34czc",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
+    "id": "settori/sci",
+    "src": "stock/masters/stock_skier-slalom-poles-blue-sky_pexels-10869049.jpg",
+    "alt": "Sciatore in curva tra i pali rossi e blu di un tracciato di slalom",
+    "origin": "illustrativa",
+    "focus": "50% 60%",
+    "credit": "Floris Mulder su Pexels · Licenza Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/10869049/",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
+    "id": "settori/soccorso-alpino",
+    "src": "stock/masters/stock_rope-rescuer-orange-rock-face_pexels-9396064.jpg",
+    "alt": "Soccorritore in tuta arancione con casco, imbracatura e corda durante una manovra su parete rocciosa",
+    "origin": "illustrativa",
+    "focus": "65% 45%",
+    "credit": "Roman Apaza su Pexels · Licenza Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/9396064/",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
+    "id": "settori/subacquea-sub",
+    "src": "stock/masters/stock_scuba-diver-backplate-fish-school_unsplash-gcG_b9ijyqU.jpg",
+    "alt": "Subacqueo con piastra dorsale e bombola davanti a un grande banco di pesci",
+    "origin": "illustrativa",
+    "focus": "65% 55%",
+    "credit": "Pascal van de Vendel su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/gcG_b9ijyqU",
+    "grade": {
+      "saturation": 0.86
+    }
+  },
+  {
     "id": "settori/cererie",
     "src": "stock/masters/stock_church-candles-brass-holder_unsplash-WrL6kj_HVgo.jpg",
     "alt": "Candele accese su un candelabro in ottone",

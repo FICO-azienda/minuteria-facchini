@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { Capabilities } from "@/components/home/Capabilities";
-import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { Method } from "@/components/home/Method";
-import { Sectors } from "@/components/home/Sectors";
-import { Story } from "@/components/home/Story";
+import { Panorama } from "@/components/home/Panorama";
 import { CtaBand } from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
@@ -14,11 +11,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Panorama />
       <Intro />
-      <Story />
-      <Capabilities />
-      <Sectors />
       <Method />
       <CtaBand
         title={[

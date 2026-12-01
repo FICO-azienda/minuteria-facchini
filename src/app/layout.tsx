@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -14,15 +14,6 @@ const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
-  display: "swap",
-});
-
-// Del Newsreader si usa solo il corsivo.
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -60,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f4f2",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -68,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="it"
-      className={`no-js ${archivo.variable} ${newsreader.variable} ${plexMono.variable}`}
+      className={`no-js ${archivo.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

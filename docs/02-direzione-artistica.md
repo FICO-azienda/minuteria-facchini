@@ -14,7 +14,7 @@ Tre registri convivono e hanno ciascuno un ruolo preciso:
 | --- | --- | --- |
 | **Il progetto** | precisione, metodo, ascolto tecnico | quote, griglie, numerazione delle tavole, etichette monospaziate |
 | **La materia** | il metallo, la lavorazione, il pezzo finito | fotografia grande, ritagli netti, rivelazioni "a sipario" |
-| **Le persone** | la famiglia, l'ingegno, il rapporto diretto | corsivo serif, citazioni, fotografie d'archivio trattate come documenti |
+| **Le persone** | la famiglia, l'ingegno, il rapporto diretto | citazioni, parole chiave in rame, fotografie d'archivio trattate come documenti |
 
 L'idea guida, ripetuta in forme diverse in tutto il sito: **il pezzo che ancora
 non esiste**. Il cliente arriva con una domanda; l'azienda risponde con un
@@ -28,19 +28,19 @@ componente. Il sito non mostra un catalogo, mostra un modo di lavorare.
   lento, fotografia protagonista) con la sensibilità di uno studio di design
   (spazi generosi, tipografia curata, dettagli grafici ispirati al disegno
   tecnico).
-- Calore di un'azienda di famiglia affidato al corsivo per la voce umana e
-  alle immagini d'archivio presentate con didascalia, non al colore del fondo.
+- Calore di un'azienda di famiglia affidato alle immagini d'archivio
+  presentate con didascalia e al tono dei testi, non al colore del fondo.
 
 ## Palette — "petrolio e rame"
 
-Fondo bianco grigio neutro, senza toni caldi: la prima versione su carta
-avorio risultava troppo «da template» (revisione del 28/11/2026). Le superfici
+Fondo bianco puro: la prima versione su carta avorio risultava troppo «da
+template» (revisioni del 28/11 e dell'1/12/2026). Le superfici
 scure sono color petrolio; il rame resta l'accento.
 
 | Token | Hex | Uso | Contrasto |
 | --- | --- | --- | --- |
-| `--paper` Carta | `#F3F4F2` | fondo principale | — |
-| `--paper-deep` Carta scura | `#E4E7E5` | superfici secondarie, campi | — |
+| `--paper` Carta | `#FFFFFF` | fondo principale | — |
+| `--paper-deep` Carta scura | `#F1F3F3` | superfici secondarie, campi | — |
 | `--ink` Inchiostro | `#151A1C` | testo, linee | 15,9:1 su carta |
 | `--ink-soft` Grafite | `#53595B` | testo secondario | 6,5:1 su carta, 5,7:1 su carta scura |
 | `--oxide` Petrolio | `#0F4B57` | sezioni scure (storia, CTA finale, piè di pagina) | carta su petrolio 8,8:1 |
@@ -60,11 +60,12 @@ per il testo superano WCAG AA.
 | Ruolo | Carattere | Perché |
 | --- | --- | --- |
 | Titoli e testo | **Archivo** (variabile, asse larghezza 62–125) | Un grottesco di tradizione ottocentesca, robusto e leggibile. L'asse della larghezza permette di passare da titoli espansi e leggeri (precisione, respiro) a etichette condensate e piene (forza, segnaletica d'officina): **lo stesso materiale lavorato in forme diverse**, come fa l'azienda. |
-| Voce umana | **Newsreader** corsivo (asse dimensione ottica) | Interviene solo dove parla una persona o dove una parola deve pesare: la storia di famiglia, le citazioni, le parole chiave nei titoli. |
 | Annotazioni | **IBM Plex Mono** | Le etichette delle tavole, le quote, i dati del cartiglio. È il registro del disegno tecnico. |
 
-Evitati di proposito: Inter, Roboto, Poppins e l'abbinamento Instrument
-Serif + Inter, ormai riconoscibile come "estetica AI". I font sono scaricati
+Nessun corsivo nel sito (revisione dell'1/12/2026): le parole in evidenza
+nei titoli cambiano solo colore. Evitati di proposito: Inter, Roboto,
+Poppins e gli abbinamenti serif corsivo + grottesco, ormai riconoscibili
+come "estetica AI". I font sono scaricati
 in fase di build e serviti dal dominio del sito (nessuna richiesta a Google
 dal browser del visitatore: meglio per prestazioni e privacy).
 
@@ -99,13 +100,20 @@ interlinea 1,6; misura del testo 60–68 caratteri.
 
 ## Gerarchia dell'homepage
 
-1. **Hero** — la promessa: il pezzo che ancora non esiste. Due CTA.
-2. **Come lavoriamo** — non un catalogo: una domanda, una soluzione.
-3. **Storia** — un capitolo scuro, editoriale: famiglia, ingegno, passaggio generazionale.
-4. **Competenze** — lavorazioni presentate come verbi, non come schede.
-5. **Settori** — indice tipografico grande con anteprime: la subacquea è il primo, non l'unico.
-6. **Metodo** — quattro fasi, tracciate come quote su una tavola.
-7. **CTA finale** — personale: «Hai un componente da realizzare?»
+Versione minimal (revisione dell'1/12/2026, riferimenti: Fincantieri,
+Technoprobe, The Boring Company):
+
+1. **Panorama** — si apre sul lago a tutto schermo con la promessa «Il pezzo
+   che ancora non esiste». Scorrendo la visuale si allontana e il lago diventa
+   il centro di un mosaico 3×3 con i settori (sci, vigili del fuoco,
+   subacquea, difesa, cererie, soccorso, industria). Lo scroll resta nativo:
+   la sezione è alta 3,3 schermi e il mosaico resta fermo mentre la si
+   attraversa. Con il movimento ridotto o senza JavaScript il mosaico è statico.
+2. **Il nostro mestiere** — due righe e due link (storia, competenze).
+3. **Metodo** — il righello con le quattro fasi.
+4. **CTA finale** — «Hai un componente da realizzare?»
+
+Storia, competenze e settori completi sono nelle rispettive pagine.
 
 ## Sistema di componenti
 

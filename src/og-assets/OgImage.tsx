@@ -13,9 +13,8 @@ export const contentType = "image/png";
 
 export default async function OgImage() {
   const dir = path.join(process.cwd(), "src", "og-assets");
-  const [archivo, newsreader, mono, hero] = await Promise.all([
+  const [archivo, mono, hero] = await Promise.all([
     readFile(path.join(dir, "archivo-light.ttf")),
-    readFile(path.join(dir, "newsreader-italic.ttf")),
     readFile(path.join(dir, "plexmono-medium.ttf")),
     readFile(path.join(dir, "hero.jpg")),
   ]);
@@ -23,7 +22,7 @@ export default async function OgImage() {
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#f3f4f2", color: "#151a1c" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#ffffff", color: "#151a1c" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 60px", width: 680 }}>
           <div style={{ display: "flex", fontFamily: "Plex", fontSize: 17, letterSpacing: 3, color: "#53595b" }}>
             <span style={{ color: "#9c4322", marginRight: 16 }}>TAV. 00</span>MINUTERIA FACCHINI · OLGINATE (LC)
@@ -31,7 +30,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Archivo", fontSize: 84, lineHeight: 1, letterSpacing: -3.5 }}>
             <span>Il pezzo che</span>
             <span style={{ display: "flex" }}>
-              <span style={{ fontFamily: "Newsreader", color: "#9c4322", marginRight: 22, letterSpacing: -2 }}>ancora</span>
+              <span style={{ color: "#9c4322", marginRight: 22 }}>ancora</span>
               non
             </span>
             <span>esiste.</span>
@@ -48,7 +47,6 @@ export default async function OgImage() {
       ...size,
       fonts: [
         { name: "Archivo", data: archivo, weight: 300, style: "normal" },
-        { name: "Newsreader", data: newsreader, weight: 400, style: "italic" },
         { name: "Plex", data: mono, weight: 500, style: "normal" },
       ],
     },

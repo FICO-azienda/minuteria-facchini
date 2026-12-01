@@ -1,25 +1,9 @@
+import { Button } from "@/components/ui/Button";
 import { Dimension } from "@/components/ui/Dimension";
 import { SectionHead } from "@/components/ui/SectionHead";
 import styles from "./Intro.module.css";
 
-const steps = [
-  {
-    n: "A",
-    title: "Ci arriva una domanda",
-    text: "Un disegno, un campione da migliorare, a volte solo un problema che nessun pezzo in commercio risolve.",
-  },
-  {
-    n: "B",
-    title: "La sviluppiamo insieme",
-    text: "Materiale, forma, finitura, marcatura: decidiamo con te ogni caratteristica, in funzione dell’uso reale del componente.",
-  },
-  {
-    n: "C",
-    title: "Consegniamo il pezzo",
-    text: "Un componente metallico pensato per il lavoro che dovrà fare.",
-  },
-];
-
+/** Subito dopo il mosaico: chi siamo, in poche righe. */
 export function Intro() {
   return (
     <section className={styles.section} aria-labelledby="intro-title">
@@ -35,24 +19,18 @@ export function Intro() {
           ]}
           intro={
             <p>
-              Minuteria Facchini produce componenti metallici su commissione. Il punto di partenza non è un codice da
-              ordinare ma un’esigenza precisa: la tua. Per questo quasi ogni pezzo che realizziamo nasce da una
-              richiesta diversa.
+              A Olginate lavoriamo i metalli da quasi un secolo, su commissione. Ogni pezzo nasce da una richiesta
+              diversa: un disegno, un campione da migliorare, a volte solo un problema che nessun componente in
+              commercio risolve.
             </p>
           }
         />
-
-        <ol className={styles.steps} role="list">
-          {steps.map((s, i) => (
-            <li key={s.n} className={styles.step} data-reveal="up" style={{ ["--delay" as string]: `${i * 120}ms` }}>
-              <span className={styles.n} aria-hidden="true">
-                {s.n}
-              </span>
-              <h3 className={styles.stepTitle}>{s.title}</h3>
-              <p className={styles.stepText}>{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.actions} data-reveal="up" style={{ ["--delay" as string]: "300ms" }}>
+          <Button href="/azienda/">La nostra storia</Button>
+          <Button href="/competenze/" variant="text">
+            Cosa sappiamo fare
+          </Button>
+        </div>
         <Dimension label="Dalla domanda al pezzo" className={styles.dim} />
       </div>
     </section>

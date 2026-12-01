@@ -1,29 +1,28 @@
 /* ==========================================================================
    Minuteria Facchini — sistema visivo
    Concept: "Tavola tecnica". Il sito è impaginato come un disegno tecnico:
-   carta bianca, inchiostro, quote, cartigli. Il petrolio è il colore
+   fondo bianco, inchiostro, quote, cartigli. Il petrolio è il colore
    delle superfici scure, il rame quello degli accenti.
    ========================================================================== */
 
 :root {
   /* Colore */
-  --paper: #f3f4f2; /* bianco grigio neutro, niente toni caldi */
-  --paper-deep: #e4e7e5;
+  --paper: #ffffff;
+  --paper-deep: #f1f3f3;
   --ink: #151a1c;
-  --ink-soft: #53595b; /* 6.5:1 su carta, 5.7:1 su carta scura */
+  --ink-soft: #53595b; /* 7:1 su bianco, 6.4:1 su carta scura */
   --oxide: #0f4b57; /* petrolio: carta 8.8:1 */
   --oxide-deep: #0a353e;
-  --copper: #9c4322; /* testo/link: 5.9:1 su carta, 5.2:1 su carta scura */
+  --copper: #9c4322; /* testo/link: 6.4:1 su bianco, 5.8:1 su carta scura */
   --copper-strong: #9c4322; /* fondo pulsanti con testo carta: 5.9:1 */
   --copper-glow: #f0a983; /* accento su fondo petrolio: 5:1 */
   --sand: #b4c7ca; /* testo secondario su petrolio: 5.5:1 */
   --line: rgb(21 26 28 / 0.15);
   --line-strong: rgb(21 26 28 / 0.42);
-  --line-on-dark: rgb(243 244 242 / 0.18);
+  --line-on-dark: rgb(255 255 255 / 0.18);
 
   /* Tipografia (variabili impostate da next/font nel layout) */
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 
   --fs-mega: clamp(3.1rem, 8.6vw, 9.5rem);
@@ -155,13 +154,16 @@ textarea {
   text-wrap: balance;
 }
 
+/* Niente corsivo nel sito. Nei titoli le parole in evidenza cambiano solo colore. */
+em,
+i {
+  font-style: normal;
+}
+
 .display em,
 .serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  font-variation-settings: "opsz" 72;
+  font-style: normal;
+  color: var(--copper);
 }
 
 .condensed {

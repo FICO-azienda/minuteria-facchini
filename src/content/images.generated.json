@@ -369,6 +369,91 @@
     "sourceUrl": "https://www.pexels.com/photo/3621231/",
     "focus": "50% 50%"
   },
+  "settori/vigili-del-fuoco": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(8 8 8)",
+    "alt": "Due vigili del fuoco con autorespiratore e casco manovrano una lancia antincendio dentro un edificio in fiamme",
+    "origin": "illustrativa",
+    "credit": "Ulises Escobar su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/RZbqJzwb_74",
+    "focus": "35% 55%"
+  },
+  "settori/esercito": {
+    "width": 2400,
+    "height": 1360,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(8 8 8)",
+    "alt": "Militari di montagna in mimetica con corde, imbracature e moschettoni",
+    "origin": "illustrativa",
+    "credit": "Thibault Lam Tran su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/8BKWXa34czc",
+    "focus": "55% 55%"
+  },
+  "settori/sci": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(8 72 136)",
+    "alt": "Sciatore in curva tra i pali rossi e blu di un tracciato di slalom",
+    "origin": "illustrativa",
+    "credit": "Floris Mulder su Pexels · Licenza Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/10869049/",
+    "focus": "50% 60%"
+  },
+  "settori/soccorso-alpino": {
+    "width": 2400,
+    "height": 1595,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(72 72 72)",
+    "alt": "Soccorritore in tuta arancione con casco, imbracatura e corda durante una manovra su parete rocciosa",
+    "origin": "illustrativa",
+    "credit": "Roman Apaza su Pexels · Licenza Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/9396064/",
+    "focus": "65% 45%"
+  },
+  "settori/subacquea-sub": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "color": "rgb(8 88 120)",
+    "alt": "Subacqueo con piastra dorsale e bombola davanti a un grande banco di pesci",
+    "origin": "illustrativa",
+    "credit": "Pascal van de Vendel su Unsplash · Licenza Unsplash",
+    "sourceUrl": "https://unsplash.com/photos/gcG_b9ijyqU",
+    "focus": "65% 55%"
+  },
   "settori/cererie": {
     "width": 1600,
     "height": 2400,

@@ -10,7 +10,6 @@ export function Method() {
       <div className="wrap">
         <SectionHead
           id="method-title"
-          index="04"
           label="Approccio"
           title={[
             <>Come nasce</>,

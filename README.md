@@ -16,7 +16,7 @@ Olginate – LC): componenti metallici su misura.
 | **Next.js 16** (App Router) con `output: "export"` | Componenti React riutilizzabili e pagine generate in HTML statico: nessun server da mantenere, compatibile con GitHub Pages, ottimo per SEO e prestazioni. |
 | **TypeScript** | Tipi sui contenuti (immagini, settori, fasi) e meno errori nelle modifiche future. |
 | **CSS Modules** + variabili CSS | Un sistema di design leggibile (token in `src/app/globals.css`) senza dipendenze runtime. |
-| **next/font** | Archivo, Newsreader e IBM Plex Mono scaricati in build e serviti dal sito: nessuna chiamata a Google dal browser. |
+| **next/font** | Archivo e IBM Plex Mono scaricati in build e serviti dal sito: nessuna chiamata a Google dal browser. |
 | **sharp** (solo in sviluppo) | Converte le foto in AVIF/WebP a più risoluzioni. |
 | Animazioni in **CSS + un IntersectionObserver** | Nessuna libreria di animazione: peso minimo, rispetto di `prefers-reduced-motion`. |
 

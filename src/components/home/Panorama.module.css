@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Prima schermata: il lago a tutto schermo, poi la visuale si allontana e
+   compare il mosaico dei settori. Stato di base = mosaico statico (senza
+   JavaScript o con movimento ridotto). L'animazione si attiva più sotto.
+   ========================================================================== */
+
+.panorama {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(32px, 6vw, 80px)) 0 clamp(96px, 10vw, 160px);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.cover {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-inline: var(--pad);
+  text-align: center;
+}
+
+.coverMeta {
+  color: var(--ink-soft);
+}
+
+.title {
+  max-width: 13ch;
+  font-size: var(--fs-1);
+}
+
+.cue {
+  display: none;
+}
+
+/* ---------- Mosaico 3×3 ---------- */
+.mosaic {
+  --g: clamp(8px, 1.1vw, 18px);
+  --ta: 1.5;
+  --tw: min(
+    calc((100vw - 2 * var(--pad) - 2 * var(--g)) / 3),
+    calc((100svh - 2 * var(--header-h) - 2 * var(--g)) / 3 * var(--ta))
+  );
+  --th: calc(var(--tw) / var(--ta));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--tw));
+  grid-template-rows: repeat(3, var(--th));
+  gap: var(--g);
+  transform: scale(var(--s, 1));
+  transform-origin: 50% 50%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .mosaic {
+    --ta: 0.78;
+  }
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .mosaic {
+    --ta: 0.64;
+  }
+}
+
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.42));
+  opacity: var(--label-o, 1);
+  pointer-events: none;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.pic img {
+  transform: scale(var(--zi, 1));
+  transition: filter 500ms var(--ease-out);
+}
+
+.center .pic img {
+  transform: none;
+}
+
+.tile:hover .pic img {
+  filter: brightness(1.08);
+}
+
+.tileLabel {
+  position: absolute;
+  left: clamp(6px, 0.8vw, 12px);
+  right: 6px;
+  bottom: clamp(5px, 0.7vw, 10px);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: #fff;
+  font-size: clamp(0.56rem, 0.68vw, 0.72rem);
+  line-height: 1.3;
+  opacity: var(--label-o, 1);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
+}
+
+.tileIndex {
+  color: var(--copper-glow);
+}
+
+.tile:hover .tileLabel,
+.tile:focus-visible .tileLabel {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tile:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Croci di riferimento sugli incroci della griglia */
+.cross {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--cx) * (var(--tw) + var(--g)) - var(--g) / 2);
+  top: calc(var(--cy) * (var(--th) + var(--g)) - var(--g) / 2);
+  width: 15px;
+  height: 15px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px no-repeat;
+  opacity: var(--label-o, 1);
+  pointer-events: none;
+}
+
+.below {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + clamp(10px, 1.4vw, 20px));
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: var(--label-o, 1);
+}
+
+.dim {
+  flex: 1;
+}
+
+.note {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .tileIndex {
+    display: none;
+  }
+
+  .below {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .note {
+    text-align: right;
+  }
+}
+
+/* ---------- Animazione allo scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .panorama {
+    height: 330svh;
+    padding: 0;
+  }
+
+  :global(html.js) .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    overflow: hidden;
+    gap: 0;
+  }
+
+  :global(html.js) .mosaic {
+    grid-area: 1 / 1;
+    will-change: transform;
+  }
+
+  /* Titolo sopra il lago: sfuma appena la visuale inizia ad allontanarsi */
+  :global(html.js) .cover {
+    position: relative;
+    z-index: 5;
+    grid-area: 1 / 1;
+    align-self: stretch;
+    justify-self: stretch;
+    align-content: center;
+    color: #fff;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.08) 45%, rgb(0 0 0 / 0.3));
+    pointer-events: none;
+  }
+
+  :global(html.js) .coverMeta {
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  :global(html.js) .title {
+    font-size: var(--fs-mega);
+    max-width: 12ch;
+    text-shadow: 0 2px 30px rgb(0 0 0 / 0.25);
+  }
+
+  :global(html.js) .title em {
+    color: inherit;
+  }
+
+  :global(html.js) .cue {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(24px, 4vh, 40px);
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    translate: -50% 0;
+    color: rgb(255 255 255 / 0.86);
+  }
+
+  /* Il righello che scende: invito a scorrere */
+  :global(html.js) .cue::after {
+    content: "";
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(currentColor, currentColor) 0 0 / 1px 40% no-repeat;
+    animation: cue 2.2s var(--ease-in-out) infinite;
+  }
+
+  @keyframes cue {
+    0% {
+      background-position: 0 -100%;
+    }
+    100% {
+      background-position: 0 260%;
+    }
+  }
+}
