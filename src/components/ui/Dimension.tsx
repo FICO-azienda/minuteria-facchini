@@ -1,21 +1,27 @@
 import styles from "./Dimension.module.css";
 
 /**
- * Linea di quota da disegno tecnico: estremità, frecce e valore al centro.
- * Puramente decorativa (aria-hidden): il contenuto vero è sempre nel testo.
+ * Separatore con annotazione centrale. Due varianti soltanto:
+ * - "technical": quota da disegno tecnico (estremità e frecce), per i punti
+ *   in cui la pagina si apre su un insieme (il mosaico dei settori);
+ * - "editorial": linea semplice con didascalia, per accompagnare una foto.
+ * Puramente decorativo (aria-hidden): il contenuto vero è sempre nel testo.
  */
 export function Dimension({
   label,
   className,
   vertical = false,
+  variant = "technical",
 }: {
   label: string;
   className?: string;
   vertical?: boolean;
+  variant?: "technical" | "editorial";
 }) {
   return (
     <div
       className={`${styles.dim} ${vertical ? styles.vertical : ""} ${className ?? ""}`}
+      data-variant={variant}
       data-reveal="dim"
       aria-hidden="true"
     >

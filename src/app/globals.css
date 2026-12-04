@@ -48,7 +48,14 @@
   --fs-4: clamp(1.15rem, 1.5vw, 1.45rem);
   --fs-body: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
   --fs-small: 0.875rem;
-  --fs-label: 0.72rem;
+  /* Micro-testi: due sole taglie, mai sotto gli 11 px */
+  --fs-label: 0.75rem;
+  --fs-micro: 0.6875rem;
+
+  /* Linee del sistema grafico: 1 px per tutto, 2 px solo per i segni di fase */
+  --stroke: 1px;
+  --stroke-mark: 2px;
+  --rule-index: 32px;
 
   /* Spazio e griglia */
   --gutter: clamp(16px, 2vw, 32px);
@@ -381,7 +388,7 @@ p {
   background: rgb(21 26 28 / 0.84);
   color: var(--on-dark);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   pointer-events: none;

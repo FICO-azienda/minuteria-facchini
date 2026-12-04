@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/Button";
-import { Dimension } from "@/components/ui/Dimension";
 import { SectionHead } from "@/components/ui/SectionHead";
 import styles from "./Intro.module.css";
 
@@ -31,7 +30,6 @@ export function Intro() {
             Cosa sappiamo fare
           </Button>
         </div>
-        <Dimension label="Dalla domanda al pezzo" className={styles.dim} />
       </div>
     </section>
   );

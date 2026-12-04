@@ -45,7 +45,7 @@ export function PageHero({ index, label, path, title, lede, image, imageLabel }:
             <Picture id={image} sizes="100vw" priority fill />
             <OriginTag id={image} />
           </div>
-          <Dimension label={imageLabel ?? "Scala 1 : 1"} className={styles.dim} />
+          {imageLabel ? <Dimension label={imageLabel} variant="editorial" className={styles.dim} /> : null}
         </div>
       ) : null}
     </header>

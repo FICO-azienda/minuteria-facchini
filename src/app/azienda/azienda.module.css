@@ -68,12 +68,10 @@
   grid-column: 10 / -1;
   justify-self: end;
   width: min(100%, 300px);
-  padding: 12px 12px 0;
-  background: var(--paper-deep);
-  box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.45);
 }
 
-/* La cornice entra con la foto: niente riquadro grigio vuoto in attesa */
+/* Foto d'archivio: niente cornice né ombra, come le tavole dell'archivio;
+   la didascalia si stacca con un filetto */
 @media (prefers-reduced-motion: no-preference) {
   :global(.js) .portrait {
     transition: opacity 500ms ease var(--delay, 0ms);
@@ -87,13 +85,15 @@
 .portrait figcaption {
   display: grid;
   gap: 2px;
-  padding: 12px 2px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: var(--stroke) solid var(--line);
   font-size: 0.9rem;
 }
 
 .portrait figcaption :global(.label) {
   color: var(--accent);
-  font-size: 0.7rem;
+  font-size: var(--fs-micro);
 }
 
 /* Capitolo del mare: metà immagine, metà testo, a tutta larghezza */

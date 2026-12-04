@@ -13,6 +13,8 @@
 
 .phases {
   display: grid;
+  /* Le fasi si separano con lo spazio e con il filetto: niente quote in mezzo */
+  row-gap: clamp(56px, 7vw, 112px);
   padding-top: var(--section);
   padding-bottom: calc(var(--section) * 0.6);
 }
@@ -23,7 +25,7 @@
   column-gap: var(--gutter);
   row-gap: 24px;
   padding-top: 40px;
-  border-top: 1px solid var(--ink);
+  border-top: var(--stroke) solid var(--ink);
 }
 
 .phaseNum {
@@ -68,13 +70,8 @@
   padding: 6px 12px;
   background: var(--paper-deep);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.04em;
-}
-
-.dim {
-  grid-column: 1 / -1;
-  margin: clamp(32px, 4vw, 64px) 0 clamp(16px, 2vw, 28px);
 }
 
 .sheetSection {
@@ -137,7 +134,7 @@
   padding: 16px;
   border-right: 1px solid var(--line-strong);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;

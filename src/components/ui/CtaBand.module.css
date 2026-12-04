@@ -14,17 +14,6 @@
   color: var(--accent-on-dark);
 }
 
-.mark {
-  position: absolute;
-  right: calc(var(--pad) * -1 - 6vw);
-  top: 50%;
-  width: min(54vw, 720px);
-  height: auto;
-  transform: translateY(-50%);
-  color: rgb(255 255 255 / 0.09);
-  pointer-events: none;
-}
-
 .title {
   font-size: var(--fs-mega);
   max-width: 14ch;

@@ -15,23 +15,35 @@
   background: rgb(255 255 255 / 0.28);
 }
 
-/* Tacche millimetriche: piccole ogni 8 px, medie ogni 40, grandi ogni 80 */
+/* Tacche: SVG vettoriale sul desktop (nitido a ogni densità di pixel,
+   allineato alle fasi), gradiente a passo fisso nella versione verticale */
 .ticks {
   position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 80px) 0 0 / 100% 26px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 40px) 0 0 / 100% 18px no-repeat,
-    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 8px) 0 0 / 100% 10px no-repeat;
   transform-origin: left;
 }
 
-.zero {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+.ticksH {
+  inset: -1px -1px 0;
+  width: calc(100% + 2px);
+  max-width: none;
+  height: calc(100% + 1px);
+  overflow: visible;
+  color: var(--ink);
+}
+
+.ticksH path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.ticksH .minor {
+  stroke: var(--line-strong);
+}
+
+.ticksV {
+  display: none;
 }
 
 .phases {
@@ -48,11 +60,13 @@
   padding: 34px 28px 0 0;
 }
 
+/* Segno di fase: centrato sulla tacca lunga corrispondente */
 .marker {
   position: absolute;
   left: 0;
   top: -58px;
-  width: 2px;
+  width: var(--stroke-mark);
+  translate: -50% 0;
   height: 92px;
   background: var(--accent);
   transform-origin: top;
@@ -75,7 +89,7 @@
 
 .n {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   color: var(--accent);
 }
@@ -138,20 +152,21 @@
     border-right: 0;
   }
 
-  .ticks {
+  .ticksH {
+    display: none;
+  }
+
+  .ticksV {
+    display: block;
+    inset: 0;
     background:
-      repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 80px) 0 0 / 22px 100% no-repeat,
-      repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 40px) 0 0 / 15px 100% no-repeat,
+      repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 40px) 0 0 / 16px 100% no-repeat,
       repeating-linear-gradient(180deg, var(--line-strong) 0 1px, transparent 1px 8px) 0 0 / 8px 100% no-repeat;
     transform-origin: top;
   }
 
   :global(.js) .ruler:not(:global(.is-in)) .ticks {
     transform: scaleY(0);
-  }
-
-  .zero {
-    display: none;
   }
 
   .phases {
@@ -170,7 +185,8 @@
     left: -46px;
     top: 34px;
     width: 64px;
-    height: 2px;
+    height: var(--stroke-mark);
+    translate: 0 -50%;
     transform-origin: left;
   }
 

@@ -150,11 +150,58 @@ Storia, competenze e settori completi sono nelle rispettive pagine.
 - `SiteHeader` — fisso, si compatta e si nasconde allo scroll; menu mobile a schermo intero con focus trap.
 - `SiteFooter` — il **cartiglio**: ragione sociale, indirizzo, recapiti impaginati come il riquadro dati di una tavola.
 - `SectionHead` — numero di tavola + etichetta + titolo.
-- `Dimension` — linea di quota animata (decorativa, `aria-hidden`).
+- `Dimension` — separatore annotato, due varianti: `technical` (quota) ed `editorial` (filetto e didascalia); decorativo, `aria-hidden`.
 - `Lines` — titoli rivelati riga per riga da una maschera.
 - `Picture` — `<picture>` AVIF/WebP responsive, lazy, colore medio come segnaposto.
 - `Button` — pieno (ossidiana, hover minerale), contorno, testuale; riempimento che sale come un livello.
 - `ContactForm` — validazione accessibile, allegati con trascinamento.
+
+## Sistema grafico tecnico (revisione del 4/12/2026)
+
+Principio: **sottrarre, non aggiungere**. Gli elementi tecnici sono pochi,
+ognuno con un compito preciso; lo spazio bianco non va riempito.
+
+**Linee.** Un solo spessore per tutto: `--stroke` (1 px). Il solo segno a
+2 px (`--stroke-mark`) è il segno di fase del righello. Colori: `--ink` per le
+linee principali, `--line-strong` per le secondarie (tacche minori), `--line`
+per i filetti di separazione. Nessuna linea tratteggiata, nessun bagliore.
+
+**Micro-testi.** Due sole taglie in IBM Plex Mono maiuscolo, spaziatura 0,1 em:
+`--fs-label` 12 px (etichette, numeri di tavola, indici) e `--fs-micro` 11 px
+(etichette sulle foto, voci del cartiglio, didascalie d'archivio). Mai sotto
+gli 11 px. Il logo resta com'è.
+
+**Numerazione.** Un solo sistema, sempre a due cifre:
+- pagina → «Tav. 01» + filetto corto (`--rule-index`, 32 px) + etichetta;
+- capitolo di pagina → «01 · Le origini»;
+- elemento di una serie → «01 / 06» (e «07 / ?» per il settore che non c'è ancora);
+- figura d'archivio → «Fig. 01».
+Il numero è in blu minerale (`--accent`), l'etichetta in `--ink-soft`.
+
+**Separatori.** Tre varianti, dalla più semplice alla più elaborata:
+1. filetto editoriale (`border-top` 1 px) — il caso normale;
+2. `Dimension variant="editorial"` — filetto con didascalia, sotto una foto (Azienda);
+3. `Dimension variant="technical"` — quota con estremità e frecce, solo dove la
+   pagina si apre su un insieme (mosaico dei settori in home).
+L'elemento di processo è uno solo: il righello del metodo in home.
+
+**Righello del metodo.** SVG vettoriale (nitido a ogni densità di pixel),
+80 divisioni: tacca minore 8 px, media (ogni 5) 16 px, lunga (ogni 20) 28 px.
+Le tacche lunghe cadono esattamente sull'inizio delle quattro fasi e sotto i
+segni di fase. Nessun numero sulla scala: il righello dà il ritmo, non misura.
+Su mobile diventa verticale, a passo fisso, senza pretesa di allineamento.
+
+**Mirino.** Vive nel marchio. Nessun uso decorativo ingrandito.
+
+**Fotografie d'archivio.** Niente cornici, passe-partout od ombre: la foto è
+un documento, la didascalia si stacca con un filetto; l'etichetta
+«Archivio Facchini» (minerale) le distingue da «Foto illustrativa» (ossidiana).
+
+**Uso per pagina.** Home: righello e quota del mosaico. Azienda: registro
+editoriale (capitoli numerati, filetto sotto la foto). Competenze: annotazioni
+tecniche (indice, «01 / 05», schede d'archivio). Settori: prima la fotografia.
+Approccio: numeri di fase e filetti, senza quote intermedie. Footer: il
+cartiglio (ragione sociale, sede, P. IVA, tavola, revisione).
 
 ## Movimento
 

@@ -20,7 +20,7 @@
   left: 6px;
   bottom: 6px;
   padding: 3px 6px 2px;
-  font-size: 0.6rem;
+  font-size: var(--fs-micro);
 }
 
 .zoom {

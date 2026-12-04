@@ -84,7 +84,7 @@
 
 .index {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.06em;
   color: var(--ink-soft);
 }
@@ -131,7 +131,7 @@
 
 .toggleLabel {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }

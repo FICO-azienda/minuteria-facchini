@@ -68,7 +68,7 @@
 
 .cartiglio {
   display: grid;
-  grid-template-columns: 2fr repeat(5, 1fr);
+  grid-template-columns: 2fr repeat(4, 1fr);
   margin: 0;
   border: 1px solid rgb(255 255 255 / 0.28);
 }
@@ -86,7 +86,7 @@
 
 .cartiglio dt {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft-on-dark);
@@ -127,23 +127,19 @@
   }
 
   .cartiglio {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .cartiglio > div {
     border-bottom: 1px solid rgb(255 255 255 / 0.28);
   }
 
-  .cellWide {
+  .cartiglio > .cellWide {
     grid-column: 1 / -1;
+    border-right: 0;
   }
 
-  .cartiglio > div:last-child {
-    grid-column: span 2;
-    border-bottom: 0;
-  }
-
-  .cartiglio > div:nth-last-child(2) {
+  .cartiglio > div:not(.cellWide) {
     border-bottom: 0;
   }
 }
@@ -153,16 +149,23 @@
     grid-template-columns: 1fr;
   }
 
-  .cartiglio > div:last-child {
-    grid-column: 1 / -1;
-  }
-
   .cartiglio {
     grid-template-columns: 1fr 1fr;
   }
 
-  .cartiglio > div:nth-child(2n + 1):not(.cellWide) {
+  /* Due colonne: filetto a destra solo per la colonna sinistra,
+     filetto sotto per tutte le righe tranne l'ultima */
+  .cartiglio > div:not(.cellWide) {
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  }
+
+  .cartiglio > .cellWide ~ div:nth-of-type(2n) {
     border-right: 1px solid rgb(255 255 255 / 0.28);
+  }
+
+  .cartiglio > div:nth-last-child(-n + 2):not(.cellWide) {
+    border-bottom: 0;
   }
 
   .bottom {

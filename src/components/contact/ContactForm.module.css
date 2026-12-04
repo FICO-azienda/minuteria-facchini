@@ -34,7 +34,7 @@
   font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: none;
-  font-size: 0.72rem;
+  font-size: var(--fs-label);
 }
 
 .field input,
@@ -195,7 +195,7 @@
 
 .fileSize {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   color: var(--ink-soft);
 }
 

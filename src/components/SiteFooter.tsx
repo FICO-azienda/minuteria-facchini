@@ -103,10 +103,6 @@ export function SiteFooter() {
             </dd>
           </div>
           <div>
-            <dt>Scala</dt>
-            <dd>1 : 1</dd>
-          </div>
-          <div>
             <dt>Rev.</dt>
             <dd>{year}</dd>
           </div>

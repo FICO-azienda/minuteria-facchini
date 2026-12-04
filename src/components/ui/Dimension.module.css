@@ -8,7 +8,7 @@
 
 .tick {
   flex: none;
-  width: 1px;
+  width: var(--stroke);
   height: 18px;
   background: var(--line-color);
 }
@@ -17,7 +17,7 @@
   position: relative;
   flex: 1;
   min-width: 24px;
-  height: 1px;
+  height: var(--stroke);
   background: var(--line-color);
   transform-origin: center;
 }
@@ -43,6 +43,12 @@
   padding: 0 14px;
   text-align: center;
   text-wrap: balance;
+}
+
+/* Variante editoriale: niente estremità né frecce, solo linea e didascalia */
+.dim[data-variant="editorial"] .tick,
+.dim[data-variant="editorial"] .head {
+  display: none;
 }
 
 .vertical {

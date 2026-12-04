@@ -17,11 +17,6 @@ export function CtaBand({ eyebrow = "Il prossimo pezzo", title, text, cta = "Par
   return (
     <section className={`on-dark ${styles.band}`} aria-labelledby="cta-title">
       <div className={`wrap ${styles.inner}`}>
-        <svg className={styles.mark} viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" strokeWidth="1" />
-          <circle cx="100" cy="100" r="4" fill="currentColor" />
-          <path d="M100 0v70M100 130v70M0 100h70M130 100h70" stroke="currentColor" strokeWidth="1" strokeDasharray="14 6 3 6" />
-        </svg>
         <p className="label" data-reveal="fade">
           {eyebrow}
         </p>

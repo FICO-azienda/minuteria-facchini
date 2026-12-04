@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { Dimension } from "@/components/ui/Dimension";
 import { Lines } from "@/components/ui/Lines";
 import { phases } from "@/content/method";
 import styles from "./approccio.module.css";
@@ -41,8 +40,8 @@ export default function ApproccioPage() {
         ]}
         lede={
           <p>
-            Lavoriamo quasi sempre su commissione: ogni commessa nasce da un’esigenza specifica e prende forma
-            parlando con il cliente.
+            Lavoriamo quasi sempre su commissione: ogni commessa nasce da un’esigenza specifica e prende forma parlando
+            con il cliente.
           </p>
         }
       />
@@ -67,7 +66,7 @@ export default function ApproccioPage() {
         <h2 id="fasi-title" className="visually-hidden">
           Le quattro fasi
         </h2>
-        {phases.map((p, i) => (
+        {phases.map((p) => (
           <article key={p.n} className={styles.phase} aria-labelledby={`fase-${p.n}`} data-chapter>
             <div className={styles.phaseNum} aria-hidden="true">
               {p.n}
@@ -88,7 +87,6 @@ export default function ApproccioPage() {
                 ))}
               </ul>
             </div>
-            {i < phases.length - 1 ? <Dimension label={`${p.n} → ${phases[i + 1].n}`} className={styles.dim} /> : null}
           </article>
         ))}
       </section>
@@ -101,8 +99,8 @@ export default function ApproccioPage() {
               Che cosa ci serve <em>per iniziare.</em>
             </h2>
             <p>
-              Non devi avere tutte le risposte. Queste sono le informazioni che ci aiutano a capire il pezzo: quelle
-              che ancora non conosci, le definiamo insieme.
+              Non devi avere tutte le risposte. Queste sono le informazioni che ci aiutano a capire il pezzo: quelle che
+              ancora non conosci, le definiamo insieme.
             </p>
           </div>
           <dl className={styles.sheet}>
@@ -130,7 +128,12 @@ export default function ApproccioPage() {
       </section>
 
       <CtaBand
-        title={[<>Sviluppiamo insieme</>, <><em>la soluzione.</em></>]}
+        title={[
+          <>Sviluppiamo insieme</>,
+          <>
+            <em>la soluzione.</em>
+          </>,
+        ]}
         text={<p>Si comincia ascoltando. Raccontaci che cosa ti serve.</p>}
       />
     </>
