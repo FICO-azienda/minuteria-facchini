@@ -10,7 +10,7 @@
 }
 
 .header[data-scrolled] {
-  background: rgb(255 255 255 / 0.92);
+  background: rgb(246 245 241 / 0.92); /* --porcelain */
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 var(--line);
@@ -79,7 +79,7 @@
 }
 
 .link[aria-current="page"] {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .index {
@@ -97,7 +97,7 @@
   padding: 0 18px 0 20px;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
@@ -110,7 +110,7 @@
 }
 
 .cta:hover {
-  background: var(--copper-strong);
+  background: var(--action-hover);
 }
 
 .cta:hover .ctaArrow {
@@ -205,7 +205,7 @@
 }
 
 .panelLink[aria-current="page"] {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .panelCta {
@@ -215,8 +215,8 @@
   height: 60px;
   padding: 0 24px;
   border-radius: 999px;
-  background: var(--copper-strong);
-  color: var(--paper);
+  background: var(--action);
+  color: var(--on-dark);
   font-weight: 500;
 }
 
@@ -260,11 +260,11 @@
    L'attributo data-uncover lo mette il mosaico quando la visuale si allontana. */
 @media (prefers-reduced-motion: no-preference) {
   :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) {
-    --ink: #fff;
+    --ink: var(--white);
     --ink-soft: rgb(255 255 255 / 0.8);
     --line-strong: rgb(255 255 255 / 0.55);
-    --copper: var(--copper-glow);
-    color: #fff;
+    --accent: var(--accent-on-dark);
+    color: var(--white);
     background: transparent;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -273,6 +273,7 @@
 
   :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) .cta,
   :global(html.js:has([data-panorama]:not([data-uncover]))) .header:not([data-open]) .toggleIcon {
-    --paper: #151a1c;
+    --paper: var(--obsidian);
+    --on-dark: var(--obsidian);
   }
 }

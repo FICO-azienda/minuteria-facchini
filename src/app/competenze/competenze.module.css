@@ -38,7 +38,7 @@
 }
 
 .toc a :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
   transition: color 300ms ease;
 }
 
@@ -46,12 +46,12 @@
 .toc a[aria-current] {
   border-color: var(--ink);
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
 }
 
 .toc a:hover :global(.label),
 .toc a[aria-current] :global(.label) {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 @media (min-width: 1200px) {
@@ -81,7 +81,7 @@
   }
 
   .toc[data-stuck] {
-    background: rgb(255 255 255 / 0.92);
+    background: rgb(246 245 241 / 0.92);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     backdrop-filter: blur(14px) saturate(1.2);
     box-shadow: 0 1px 0 var(--line);
@@ -139,7 +139,7 @@
 }
 
 .n {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .title {
@@ -218,7 +218,7 @@
 }
 
 .materials > :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .matTitle {
@@ -226,7 +226,7 @@
 }
 
 .matTitle em {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .matText {

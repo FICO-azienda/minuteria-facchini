@@ -81,7 +81,7 @@
 
 .field[data-invalid] input,
 .field[data-invalid] textarea {
-  border-color: #a3261b;
+  border-color: var(--danger);
 }
 
 .selectWrap {
@@ -114,7 +114,7 @@
 
 .error {
   font-size: var(--fs-small);
-  color: #a3261b;
+  color: var(--danger);
   font-weight: 500;
 }
 
@@ -139,13 +139,13 @@
 }
 
 .drop[data-dragging] {
-  border-color: var(--copper);
+  border-color: var(--accent);
   border-style: solid;
-  background-color: rgb(163 72 37 / 0.06);
+  background-color: rgb(49 83 102 / 0.06);
 }
 
 .drop[data-invalid] {
-  border-color: #a3261b;
+  border-color: var(--danger);
 }
 
 .dropIcon {
@@ -159,7 +159,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--copper);
+  color: var(--accent);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -229,7 +229,7 @@
   width: 22px;
   height: 22px;
   margin: 1px 0 0;
-  accent-color: var(--copper-strong);
+  accent-color: var(--action);
   cursor: pointer;
 }
 
@@ -258,8 +258,8 @@
   padding: 0 10px 0 28px;
   border: 0;
   border-radius: 999px;
-  background: var(--copper-strong);
-  color: var(--paper);
+  background: var(--action);
+  color: var(--on-dark);
   font-size: 1.02rem;
   font-weight: 500;
   cursor: pointer;
@@ -304,13 +304,13 @@
   gap: 14px;
   justify-items: start;
   padding: 20px 22px;
-  border-left: 2px solid var(--copper);
+  border-left: 2px solid var(--accent);
   background: var(--paper-deep);
   font-size: 0.96rem;
 }
 
 .notice[data-tone="error"] {
-  border-color: #a3261b;
+  border-color: var(--danger);
 }
 
 .mailBtn {
@@ -320,7 +320,7 @@
   padding: 0 18px;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
   font-size: 0.92rem;
   font-weight: 500;
 }

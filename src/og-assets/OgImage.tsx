@@ -22,15 +22,15 @@ export default async function OgImage() {
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#ffffff", color: "#151a1c" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#f6f5f1", color: "#151a1c" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 60px", width: 680 }}>
           <div style={{ display: "flex", fontFamily: "Plex", fontSize: 17, letterSpacing: 3, color: "#53595b" }}>
-            <span style={{ color: "#9c4322", marginRight: 16 }}>TAV. 00</span>MINUTERIA FACCHINI · OLGINATE (LC)
+            <span style={{ color: "#315366", marginRight: 16 }}>TAV. 00</span>MINUTERIA FACCHINI · OLGINATE (LC)
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Archivo", fontSize: 84, lineHeight: 1, letterSpacing: -3.5 }}>
             <span>Il pezzo che</span>
             <span style={{ display: "flex" }}>
-              <span style={{ color: "#9c4322", marginRight: 22 }}>ancora</span>
+              <span style={{ color: "#315366", marginRight: 22 }}>ancora</span>
               non
             </span>
             <span>esiste.</span>

@@ -8,7 +8,7 @@
 }
 
 .big em {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 .phases {
@@ -33,7 +33,7 @@
   font-variation-settings: "wdth" 62;
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .phaseBody {
@@ -97,7 +97,7 @@
 }
 
 .sheetIntro > :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .sheetIntro p:last-child {
@@ -110,7 +110,7 @@
 }
 
 .sheetTitle em {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 /* La scheda è impaginata come un cartiglio */
@@ -144,7 +144,7 @@
 }
 
 .sheetN {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .sheet dd {
@@ -165,7 +165,7 @@
 }
 
 .promiseTitle em {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .promise p {

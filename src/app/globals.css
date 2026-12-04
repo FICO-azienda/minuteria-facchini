@@ -1,22 +1,38 @@
 /* ==========================================================================
    Minuteria Facchini — sistema visivo
    Concept: "Tavola tecnica". Il sito è impaginato come un disegno tecnico:
-   fondo bianco, inchiostro, quote, cartigli. Il petrolio è il colore
-   delle superfici scure, il rame quello degli accenti.
+   fondo porcellana, inchiostro ossidiana, quote, cartigli. Il blu minerale è
+   l'unico accento; le superfici scure sono ossidiana e blu notte.
    ========================================================================== */
 
 :root {
-  /* Colore */
-  --paper: #ffffff;
-  --paper-deep: #f1f3f3;
-  --ink: #151a1c;
-  --ink-soft: #53595b; /* 7:1 su bianco, 6.4:1 su carta scura */
-  --oxide: #0f4b57; /* petrolio: carta 8.8:1 */
-  --oxide-deep: #0a353e;
-  --copper: #9c4322; /* testo/link: 6.4:1 su bianco, 5.8:1 su carta scura */
-  --copper-strong: #9c4322; /* fondo pulsanti con testo carta: 5.9:1 */
-  --copper-glow: #f0a983; /* accento su fondo petrolio: 5:1 */
-  --sand: #b4c7ca; /* testo secondario su petrolio: 5.5:1 */
+  /* Palette «Obsidian & Mineral Blue» (revisione del 4/12/2026).
+     I componenti usano solo i ruoli più sotto, mai i valori esadecimali. */
+  --obsidian: #151a1c;
+  --porcelain: #f6f5f1;
+  --mineral: #315366;
+  --titanium: #adb8ba;
+  --ice: #c7d5dc;
+  --white: #ffffff;
+  /* Derivati */
+  --porcelain-deep: #ecebe6; /* superfici secondarie, un tono sotto il fondo */
+  --graphite: #53595b; /* testo secondario */
+  --night: #14222b; /* blu notte/grafite del piè di pagina */
+  --danger: #a3261b; /* solo errori dei moduli: 6,8:1 su porcellana */
+
+  /* Ruoli (contrasti WCAG calcolati sulle coppie effettivamente usate) */
+  --paper: var(--porcelain); /* fondo: ossidiana 16,1:1 */
+  --paper-deep: var(--porcelain-deep); /* ossidiana 14,7:1, grafite 6:1, minerale 6,9:1 */
+  --ink: var(--obsidian);
+  --ink-soft: var(--graphite); /* 6,5:1 su porcellana */
+  --accent: var(--mineral); /* parole evidenziate, link, numerazioni: 7,5:1 su porcellana */
+  --action: var(--obsidian); /* pulsanti primari, testo bianco 17,5:1 */
+  --action-hover: var(--mineral); /* testo bianco 8,2:1 */
+  --on-dark: var(--white); /* testo su fondi scuri */
+  --accent-on-dark: var(--ice); /* 11,7:1 su ossidiana, 10,8:1 su blu notte */
+  --ink-soft-on-dark: var(--titanium); /* 8,6:1 su ossidiana, 8:1 su blu notte */
+  --surface-dark: var(--obsidian); /* CTA, capitoli scuri */
+  --surface-night: var(--night); /* piè di pagina */
   --line: rgb(21 26 28 / 0.15);
   --line-strong: rgb(21 26 28 / 0.42);
   --line-on-dark: rgb(255 255 255 / 0.18);
@@ -133,19 +149,19 @@ textarea {
 }
 
 ::selection {
-  background: var(--copper-strong);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--on-dark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
 .on-dark :focus-visible,
 [data-theme="dark"] :focus-visible {
-  outline-color: var(--copper-glow);
+  outline-color: var(--accent-on-dark);
 }
 
 /* ---------- Tipografia di base ---------- */
@@ -168,7 +184,7 @@ i {
 .display em,
 .serif-accent {
   font-style: normal;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .condensed {
@@ -226,11 +242,11 @@ p {
 }
 
 .on-dark {
-  background: var(--oxide);
-  color: var(--paper);
+  background: var(--surface-dark);
+  color: var(--on-dark);
   --line: var(--line-on-dark);
-  --ink-soft: var(--sand);
-  --copper: var(--copper-glow);
+  --ink-soft: var(--ink-soft-on-dark);
+  --accent: var(--accent-on-dark);
 }
 
 /* ---------- Skip link ---------- */
@@ -241,7 +257,7 @@ p {
   z-index: 100;
   padding: 10px 16px;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   transform: translateY(-160%);
@@ -363,7 +379,7 @@ p {
   z-index: 2;
   padding: 4px 8px 3px;
   background: rgb(21 26 28 / 0.84);
-  color: var(--paper);
+  color: var(--on-dark);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
@@ -374,7 +390,7 @@ p {
 }
 
 .img-tag[data-origin="aziendale"] {
-  background: var(--copper-strong);
+  background: var(--accent);
 }
 
 /* Movimento ridotto: nessuna transizione o animazione di spostamento */

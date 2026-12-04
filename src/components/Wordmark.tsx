@@ -10,7 +10,7 @@ export function Wordmark({ size = "md" }: { size?: "md" | "lg" }) {
     <span className={styles.mark} data-size={size}>
       <svg className={styles.symbol} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
         <circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="20" cy="20" r="2.2" fill="var(--copper, currentColor)" />
+        <circle cx="20" cy="20" r="2.2" fill="var(--accent, currentColor)" />
         <path
           d="M20 1v8M20 31v8M1 20h8M31 20h8"
           stroke="currentColor"

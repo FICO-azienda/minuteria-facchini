@@ -17,7 +17,7 @@
 }
 
 .colTitle :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .info {
@@ -52,7 +52,7 @@
 }
 
 .big:hover {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .block address {
@@ -69,7 +69,7 @@
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .maps {
@@ -83,7 +83,7 @@
 }
 
 .maps a:hover {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 @media (max-width: 960px) {

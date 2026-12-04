@@ -21,15 +21,15 @@
 
 .index a:hover {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
 }
 
 .index a :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .index a:hover :global(.label) {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 .indexGlyph {
@@ -83,7 +83,7 @@
 .glyph {
   width: 52px;
   height: 52px;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .name {
@@ -157,13 +157,13 @@
 }
 
 .archive figcaption :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
   font-size: 0.7rem;
 }
 
 .lead .glyph,
 .lead .archive figcaption :global(.label) {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 .lead .media {

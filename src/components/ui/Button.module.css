@@ -53,12 +53,12 @@
 }
 
 .solid {
-  background: var(--copper-strong);
-  color: var(--paper);
+  background: var(--action);
+  color: var(--on-dark);
 }
 
 .solid::before {
-  background: var(--ink);
+  background: var(--action-hover);
 }
 
 .solid .arrow {
@@ -66,7 +66,7 @@
 }
 
 .ghost {
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--ink);
   color: inherit;
 }
 
@@ -76,7 +76,7 @@
 
 .ghost:hover,
 .ghost:focus-visible {
-  color: var(--paper);
+  color: var(--on-dark);
   border-color: var(--ink);
 }
 
@@ -93,7 +93,7 @@
 }
 
 :global(.on-dark) .ghost::before {
-  background: var(--paper);
+  background: var(--white);
 }
 
 :global(.on-dark) .ghost:hover,
@@ -101,8 +101,18 @@
   color: var(--ink);
 }
 
+/* Su fondo scuro il pulsante primario si inverte: bianco con testo ossidiana */
+:global(.on-dark) .solid {
+  background: var(--white);
+  color: var(--ink);
+}
+
+:global(.on-dark) .solid .arrow {
+  background: rgb(21 26 28 / 0.08);
+}
+
 :global(.on-dark) .solid::before {
-  background: var(--paper);
+  background: var(--ice);
 }
 
 :global(.on-dark) .solid:hover {
@@ -139,9 +149,9 @@
 }
 
 .text:hover .arrow {
-  background: var(--copper-strong);
-  border-color: var(--copper-strong);
-  color: var(--paper);
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-dark);
 }
 
 @media (max-width: 520px) {

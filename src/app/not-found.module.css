@@ -9,7 +9,7 @@
 }
 
 .box :global(.label) {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .title {
@@ -18,7 +18,7 @@
 }
 
 .title em {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .actions {

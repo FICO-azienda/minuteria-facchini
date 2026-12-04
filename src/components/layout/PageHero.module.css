@@ -19,7 +19,7 @@
 }
 
 .index {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .rule {
@@ -36,7 +36,7 @@
 }
 
 .title em {
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .line {

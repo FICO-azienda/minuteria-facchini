@@ -11,7 +11,7 @@
 }
 
 .inner > :global(.label) {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 .mark {
@@ -31,7 +31,7 @@
 }
 
 .title em {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 .row {
@@ -43,7 +43,7 @@
 
 .text {
   grid-column: 1 / span 6;
-  color: var(--sand);
+  color: var(--ink-soft-on-dark);
   max-width: 44ch;
 }
 
@@ -61,11 +61,11 @@
 }
 
 .direct :global(.label) {
-  color: var(--sand);
+  color: var(--ink-soft-on-dark);
 }
 
 .direct:hover {
-  color: var(--copper-glow);
+  color: var(--accent-on-dark);
 }
 
 @media (max-width: 900px) {

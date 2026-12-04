@@ -14,7 +14,7 @@ Tre registri convivono e hanno ciascuno un ruolo preciso:
 | --- | --- | --- |
 | **Il progetto** | precisione, metodo, ascolto tecnico | quote, griglie, numerazione delle tavole, etichette monospaziate |
 | **La materia** | il metallo, la lavorazione, il pezzo finito | fotografia grande, ritagli netti, rivelazioni "a sipario" |
-| **Le persone** | la famiglia, l'ingegno, il rapporto diretto | citazioni, parole chiave in rame, fotografie d'archivio trattate come documenti |
+| **Le persone** | la famiglia, l'ingegno, il rapporto diretto | citazioni, parole chiave in blu minerale, fotografie d'archivio trattate come documenti |
 
 L'idea guida, ripetuta in forme diverse in tutto il sito: **il pezzo che ancora
 non esiste**. Il cliente arriva con una domanda; l'azienda risponde con un
@@ -30,30 +30,56 @@ componente. Il sito non mostra un catalogo, mostra un modo di lavorare.
   tecnico).
 - Calore di un'azienda di famiglia affidato alle immagini d'archivio
   presentate con didascalia e al tono dei testi, non al colore del fondo.
+- Il colore costruisce l'identità ma non chiede attenzione: un solo accento,
+  il blu minerale.
 
-## Palette — "petrolio e rame"
+## Palette — «Obsidian & Mineral Blue»
 
-Fondo bianco puro: la prima versione su carta avorio risultava troppo «da
-template» (revisioni del 28/11 e dell'1/12/2026). Le superfici
-scure sono color petrolio; il rame resta l'accento.
+Revisione del 4/12/2026: sostituisce «petrolio e rame». Obiettivo: eleganza
+industriale di fascia alta, colore usato poco e con rigore; tipografia e
+fotografie restano protagoniste. Le versioni precedenti (carta avorio, poi
+bianco con petrolio e rame) sono superate.
 
-| Token | Hex | Uso | Contrasto |
-| --- | --- | --- | --- |
-| `--paper` Carta | `#FFFFFF` | fondo principale | — |
-| `--paper-deep` Carta scura | `#F1F3F3` | superfici secondarie, campi | — |
-| `--ink` Inchiostro | `#151A1C` | testo, linee | 15,9:1 su carta |
-| `--ink-soft` Grafite | `#53595B` | testo secondario | 6,5:1 su carta, 5,7:1 su carta scura |
-| `--oxide` Petrolio | `#0F4B57` | sezioni scure (storia, CTA finale, piè di pagina) | carta su petrolio 8,8:1 |
-| `--oxide-deep` Petrolio scuro | `#0A353E` | riservato a fondi più scuri | — |
-| `--copper` Rame | `#9C4322` | link e accenti su carta | 5,9:1 su carta |
-| `--copper-strong` Rame pieno | `#9C4322` | fondo pulsanti principali | carta su rame 5,9:1 |
-| `--copper-glow` Rame chiaro | `#F0A983` | accenti su fondo petrolio | 5,0:1 su petrolio |
-| `--sand` Grigio azzurro | `#B4C7CA` | testo secondario su petrolio | 5,5:1 su petrolio |
+| Token | Hex | Ruolo |
+| --- | --- | --- |
+| `--obsidian` Obsidian Black | `#151A1C` | testo, pulsanti primari, superfici scure (CTA, capitoli) |
+| `--porcelain` Warm Porcelain | `#F6F5F1` | fondo principale |
+| `--mineral` Mineral Blue | `#315366` | unico accento: parole evidenziate nei titoli, link, numerazioni, hover dei pulsanti |
+| `--titanium` Brushed Titanium | `#ADB8BA` | testo secondario su fondo scuro |
+| `--ice` Ice Titanium | `#C7D5DC` | accento su fondo scuro, contorno del focus su scuro |
+| `--white` Pure White | `#FFFFFF` | testo su scuro, elementi che devono staccare dal fondo |
+| `--porcelain-deep` (derivato) | `#ECEBE6` | superfici secondarie, campi |
+| `--graphite` (derivato) | `#53595B` | testo secondario su chiaro |
+| `--night` (derivato) | `#14222B` | blu notte/grafite del piè di pagina |
+| `--danger` (funzionale) | `#A3261B` | solo errori dei moduli |
 
-Regola d'uso: carta e inchiostro occupano quasi tutta la superficie; il
-petrolio scandisce i capitoli; il rame è un accento (CTA, quote, parole chiave)
-e non supera mai una piccola percentuale della pagina. Tutte le coppie usate
-per il testo superano WCAG AA.
+I componenti non usano mai i valori esadecimali: usano i **ruoli** definiti in
+`globals.css` (`--paper`, `--ink`, `--ink-soft`, `--accent`, `--action`,
+`--action-hover`, `--on-dark`, `--accent-on-dark`, `--ink-soft-on-dark`,
+`--surface-dark`, `--surface-night`, `--line*`). Dentro `.on-dark` i ruoli si
+scambiano da soli (accento → ghiaccio, testo secondario → titanio).
+
+Contrasti (WCAG 2.x), tutti ≥ AA:
+
+| Coppia | Rapporto |
+| --- | --- |
+| ossidiana su porcellana | 16,1:1 |
+| grafite su porcellana / su porcellana scura | 6,5:1 / 6,0:1 |
+| minerale su porcellana / su porcellana scura | 7,5:1 / 6,9:1 |
+| bianco su minerale (hover, etichetta «Archivio Facchini») | 8,2:1 |
+| bianco su ossidiana | 17,5:1 |
+| ghiaccio su ossidiana / su blu notte | 11,7:1 / 10,8:1 |
+| titanio su ossidiana / su blu notte | 8,6:1 / 8,0:1 |
+| rosso errore su porcellana | 6,8:1 |
+
+Regole d'uso:
+
+- Il minerale non si usa mai come testo su ossidiana (2,1:1): su scuro
+  l'accento è il ghiaccio.
+- Pulsante primario: ossidiana con testo bianco, all'hover sale il minerale.
+  Su fondo scuro si inverte (bianco con testo ossidiana, hover ghiaccio).
+  Secondario: bordo sottile ossidiana, all'hover si riempie.
+- Le fotografie non ricevono filtri o viraggi di palette.
 
 ## Tipografia — una famiglia che cambia forma
 
@@ -63,7 +89,7 @@ per il testo superano WCAG AA.
 | Annotazioni | **IBM Plex Mono** | Le etichette delle tavole, le quote, i dati del cartiglio. È il registro del disegno tecnico. |
 
 Nessun corsivo nel sito (revisione dell'1/12/2026): le parole in evidenza
-nei titoli cambiano solo colore. Evitati di proposito: Inter, Roboto,
+nei titoli cambiano solo colore (blu minerale, ghiaccio su fondo scuro). Evitati di proposito: Inter, Roboto,
 Poppins e gli abbinamenti serif corsivo + grottesco, ormai riconoscibili
 come "estetica AI". I font sono scaricati
 in fase di build e serviti dal dominio del sito (nessuna richiesta a Google
@@ -127,7 +153,7 @@ Storia, competenze e settori completi sono nelle rispettive pagine.
 - `Dimension` — linea di quota animata (decorativa, `aria-hidden`).
 - `Lines` — titoli rivelati riga per riga da una maschera.
 - `Picture` — `<picture>` AVIF/WebP responsive, lazy, colore medio come segnaposto.
-- `Button` — pieno (rame), contorno, testuale; riempimento che sale come un livello.
+- `Button` — pieno (ossidiana, hover minerale), contorno, testuale; riempimento che sale come un livello.
 - `ContactForm` — validazione accessibile, allegati con trascinamento.
 
 ## Movimento
