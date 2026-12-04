@@ -1,0 +1,127 @@
+.trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.trigger :global(img) {
+  transition: filter 400ms ease;
+}
+
+.trigger:hover :global(img) {
+  filter: brightness(1.04) contrast(1.04);
+}
+
+.tag {
+  left: 6px;
+  bottom: 6px;
+  padding: 3px 6px 2px;
+  font-size: 0.6rem;
+}
+
+.zoom {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+  transition: transform 300ms var(--ease-out);
+}
+
+.trigger:hover .zoom,
+.trigger:focus-visible .zoom {
+  transform: scale(1.1);
+}
+
+.dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--pad);
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+}
+
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.dialog::backdrop {
+  background: rgb(10 22 26 / 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.figure {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+  background: var(--paper-deep);
+}
+
+/* .dialog davanti: vince sulla regola della pagina per le didascalie d'archivio */
+.dialog .caption {
+  color: var(--paper);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.close {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .figure {
+    animation: zoom-in 360ms var(--ease-out) both;
+  }
+
+  .dialog[open]::backdrop {
+    animation: fade 300ms ease both;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

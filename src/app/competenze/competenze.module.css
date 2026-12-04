@@ -1,12 +1,23 @@
+/* ---------- Indice delle competenze ----------
+   Su schermi larghi resta agganciato in alto mentre si leggono le cinque
+   competenze (sotto l'header, o in cima quando l'header si nasconde) e segna
+   quella in lettura. Le dimensioni non cambiano quando si aggancia: nessuno
+   spostamento del contenuto. */
+.caps {
+  --toc-h: 0px;
+}
+
 .toc {
-  padding-bottom: clamp(48px, 6vw, 88px);
+  position: relative;
+  z-index: 20;
+  margin-bottom: clamp(40px, 5vw, 72px);
 }
 
 .toc ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 24px;
+  gap: 8px;
+  padding: 14px 0;
   border-top: 1px solid var(--ink);
 }
 
@@ -14,29 +25,76 @@
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
-  padding: 10px 18px;
+  min-height: 44px;
+  padding: 11px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 0.95rem;
-  transition: background-color 300ms ease, color 300ms ease;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
 }
 
 .toc a :global(.label) {
   color: var(--copper);
+  transition: color 300ms ease;
 }
 
-.toc a:hover {
+.toc a:hover,
+.toc a[aria-current] {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
 
-.toc a:hover :global(.label) {
+.toc a:hover :global(.label),
+.toc a[aria-current] :global(.label) {
   color: var(--copper-glow);
+}
+
+@media (min-width: 1200px) {
+  .caps {
+    --toc-h: 74px;
+  }
+
+  .toc {
+    position: sticky;
+    top: var(--header-h);
+    transition:
+      top 500ms var(--ease-out),
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  :global(html[data-header-hidden]) .toc {
+    top: 0;
+  }
+
+  /* Una sola riga; con lo zoom del browser scorre in orizzontale invece di
+     raddoppiare l'altezza della barra */
+  .toc ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc[data-stuck] {
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  .toc[data-stuck] ol {
+    border-top-color: transparent;
+  }
 }
 
 .list {
   display: grid;
-  gap: clamp(96px, 12vw, 200px);
+  gap: clamp(88px, 10.5vw, 168px);
   padding-bottom: var(--section);
 }
 
@@ -46,7 +104,9 @@
   column-gap: var(--gutter);
   row-gap: 40px;
   align-items: start;
-  scroll-margin-top: calc(var(--header-h) + 24px);
+  /* html ha già scroll-padding-top = header + 16px: qui si aggiunge solo
+     l'indice agganciato (≥1200px), più un piccolo respiro */
+  scroll-margin-top: calc(var(--toc-h) + 8px);
 }
 
 .media {
@@ -108,6 +168,14 @@
   line-height: 1.6;
 }
 
+/* Il valore per il cliente: un gradino sopra la descrizione, senza enfasi pubblicitaria */
+.value dd {
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
 .details {
   display: flex;
   flex-wrap: wrap;
@@ -118,29 +186,27 @@
   padding: 6px 12px;
   background: var(--paper-deep);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
 }
 
+/* Foto d'archivio: il pezzo reale, come un documento allegato alla scheda.
+   Più grande di una miniatura ma mai oltre la risoluzione della foto
+   (circa 500 px): al click si apre alla sua dimensione reale. */
 .archive {
   display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: clamp(170px, 16.5vw, 240px) 1fr;
+  gap: 18px;
+  align-items: end;
   padding: 12px;
   background: var(--paper-deep);
 }
 
 .archive figcaption {
-  display: grid;
-  gap: 4px;
-  font-size: 0.88rem;
+  padding-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
   line-height: 1.45;
-}
-
-.archive figcaption :global(.label) {
-  color: var(--copper);
-  font-size: 0.7rem;
 }
 
 .materials {

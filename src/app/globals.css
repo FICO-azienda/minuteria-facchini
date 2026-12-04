@@ -296,6 +296,15 @@ p {
     opacity: 0;
   }
 
+  /* L'etichetta di provenienza compare con la foto, non sul riquadro vuoto */
+  .js [data-reveal="wipe"] .img-tag {
+    transition: opacity 400ms ease calc(var(--delay, 0ms) + 600ms);
+  }
+
+  .js [data-reveal="wipe"]:not(.is-in) .img-tag {
+    opacity: 0;
+  }
+
   /* Titoli: ogni riga sale da una maschera */
   .js [data-reveal="lines"] .line {
     display: block;

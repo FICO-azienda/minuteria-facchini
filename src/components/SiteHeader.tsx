@@ -37,6 +37,12 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Lo stato dell'header è esposto su <html>: gli elementi sticky della
+  // pagina (indice delle competenze) si agganciano sotto l'header o in cima.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-header-hidden", hidden && !open);
+  }, [hidden, open]);
+
   // Chiude il menu al cambio pagina (pattern "stato derivato", senza effetti).
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {

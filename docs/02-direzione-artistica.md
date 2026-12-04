@@ -163,3 +163,21 @@ Quattro famiglie di transizione, nient'altro:
 - Spazio verticale: `--section` = `clamp(80px, 10vw, 168px)`; ridotti i
   vuoti fra Intro e Metodo in home, fra i settori e intorno alle quote di
   Approccio. Nessun `min-height` aggiunto per separare le sezioni.
+
+### Pagina Competenze (revisione del 4/12/2026)
+
+- **Indice numerato**: pulsanti alti 44 px con testo leggibile; lo stato
+  attivo (`aria-current`) segue la sezione che si sta leggendo (`TocSpy`).
+  Da 1200 px in su l'indice resta agganciato sotto l'header (o in cima quando
+  l'header si nasconde, tramite `html[data-header-hidden]`); sotto i 1200 px
+  resta nel flusso, impilato. Salti e link diretti (`/competenze/#colorazione`)
+  portano il titolo sotto header e indice, mai coperto.
+- **Foto d'archivio**: miniatura più grande (170–240 px) su un fondo carta
+  scura, con etichetta «Archivio Facchini» e lente. Al click si apre un
+  `<dialog>` nativo con la foto alla sua risoluzione reale, mai oltre (Esc,
+  clic sullo sfondo o «Chiudi» chiudono; il focus torna alla miniatura). Le
+  foto illustrative restano marcate «Foto illustrativa» e non sono ingrandibili.
+- **Gerarchia del testo**: il valore per il cliente più grande del testo
+  tecnico, le voci di dettaglio da 0,74 a 0,8 rem; spazio fra le sezioni
+  ridotto a `clamp(88px, 10.5vw, 168px)`.
+- **Sipario fotografico**: l'etichetta della foto compare con la foto, non prima.
