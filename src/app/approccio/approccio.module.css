@@ -11,42 +11,151 @@
   color: var(--accent-on-dark);
 }
 
-.phases {
-  display: grid;
-  /* Le fasi si separano con lo spazio e con il filetto: niente quote in mezzo */
-  row-gap: clamp(56px, 7vw, 112px);
-  padding-top: var(--section);
-  padding-bottom: calc(var(--section) * 0.6);
-}
-
-.phase {
+/* ---------- Le quattro fasi: disegno fermo a sinistra, testo a destra ---------- */
+.process {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  row-gap: 24px;
-  padding-top: 40px;
-  border-top: var(--stroke) solid var(--ink);
+  /* Dopo la frase su fondo scuro si entra subito nella prima fase */
+  padding-top: clamp(48px, 6vw, 96px);
+  padding-bottom: clamp(48px, 6vw, 96px);
 }
 
-.phaseNum {
-  grid-column: 1 / span 4;
-  font-size: clamp(6rem, 16vw, 15rem);
+.stage {
+  --stage-h: min(78vh, 720px);
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: calc(50vh - var(--stage-h) / 2 + var(--header-h) / 3);
+  height: var(--stage-h);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+}
+
+/* Numero della fase attiva, dominante; gli altri aspettano fuori campo */
+.stageNums {
+  position: relative;
+  height: clamp(5rem, 8.4vw, 8.6rem);
+  overflow: hidden;
+}
+
+.stageNum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: clamp(6rem, 10.5vw, 10.8rem);
   font-weight: 780;
   font-variation-settings: "wdth" 62;
   line-height: 0.8;
   letter-spacing: -0.03em;
   color: var(--accent);
+  opacity: 0;
+  transform: translateY(calc((var(--n-i) - var(--step, 4)) * 60%));
 }
 
-.phaseBody {
-  grid-column: 6 / -1;
+.stageNum[data-n="1"] {
+  --n-i: 1;
+}
+
+.stageNum[data-n="2"] {
+  --n-i: 2;
+}
+
+.stageNum[data-n="3"] {
+  --n-i: 3;
+}
+
+.stageNum[data-n="4"] {
+  --n-i: 4;
+}
+
+.stage:not([data-step]) .stageNum[data-n="4"],
+.stage[data-step="1"] .stageNum[data-n="1"],
+.stage[data-step="2"] .stageNum[data-n="2"],
+.stage[data-step="3"] .stageNum[data-n="3"],
+.stage[data-step="4"] .stageNum[data-n="4"] {
+  opacity: 1;
+}
+
+.stageDrawing {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.stageDrawing > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stageFoot {
+  display: grid;
+  gap: 12px;
+}
+
+/* Avanzamento: quattro tratti, pieni fino alla fase attiva */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.progress li {
+  height: var(--stroke-mark);
+  background: var(--line);
+}
+
+.stage:not([data-step]) .progress li,
+.stage[data-step="1"] .progress li:nth-child(-n + 1),
+.stage[data-step="2"] .progress li:nth-child(-n + 2),
+.stage[data-step="3"] .progress li:nth-child(-n + 3),
+.stage[data-step="4"] .progress li:nth-child(-n + 4) {
+  background: var(--accent);
+}
+
+.stageNote {
+  color: var(--ink-soft);
+  font-size: var(--fs-micro);
+}
+
+.steps {
+  grid-column: 8 / -1;
+  grid-row: 1;
+}
+
+.phase {
   display: grid;
   gap: 18px;
   align-content: start;
+  min-height: 72vh;
+  padding: 28px 0 56px;
+  border-top: var(--stroke) solid var(--line-strong);
+}
+
+.phase:first-child {
+  border-top-color: var(--ink);
+}
+
+.phase:last-child {
+  min-height: 60vh;
+}
+
+.phaseNum {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.phaseFig {
+  display: none;
 }
 
 .verb {
-  font-size: var(--fs-1);
+  font-size: var(--fs-2);
 }
 
 .lead {
@@ -54,7 +163,7 @@
 }
 
 .text {
-  max-width: 56ch;
+  max-width: 52ch;
   color: var(--ink-soft);
   font-size: 1.06rem;
 }
@@ -74,6 +183,18 @@
   letter-spacing: 0.04em;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .stageNum {
+    transition:
+      opacity 500ms ease,
+      transform 700ms var(--ease-out);
+  }
+
+  .progress li {
+    transition: background-color 500ms ease;
+  }
+}
+
 .sheetSection {
   padding: var(--section) 0;
   background: var(--paper-deep);
@@ -83,11 +204,11 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  row-gap: 48px;
+  row-gap: clamp(40px, 5vw, 72px);
 }
 
 .sheetIntro {
-  grid-column: 1 / span 5;
+  grid-column: 1 / span 7;
   display: grid;
   gap: 22px;
   align-content: start;
@@ -97,42 +218,51 @@
   color: var(--accent);
 }
 
-.sheetIntro p:last-child {
-  color: var(--ink-soft);
-  max-width: 42ch;
-}
-
 .sheetTitle {
-  font-size: var(--fs-2);
+  font-size: var(--fs-1);
 }
 
 .sheetTitle em {
   color: var(--accent);
 }
 
-/* La scheda è impaginata come un cartiglio */
+.sheetAside {
+  grid-column: 9 / -1;
+  align-self: end;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.sheetAside p {
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+/* La scheda è impaginata come un cartiglio: sei caselle, tre per riga */
 .sheet {
-  grid-column: 7 / -1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  border: 1px solid var(--ink);
+  border-top: var(--stroke) solid var(--ink);
+  border-left: var(--stroke) solid var(--line-strong);
   background: var(--paper);
 }
 
 .sheet > div {
   display: grid;
-  grid-template-columns: minmax(150px, 0.8fr) 1.6fr;
-}
-
-.sheet > div + div {
-  border-top: 1px solid var(--line-strong);
+  gap: 10px;
+  align-content: start;
+  padding: 22px 24px 28px;
+  border-right: var(--stroke) solid var(--line-strong);
+  border-bottom: var(--stroke) solid var(--line-strong);
 }
 
 .sheet dt {
   display: flex;
   gap: 10px;
   align-items: baseline;
-  padding: 16px;
-  border-right: 1px solid var(--line-strong);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 500;
@@ -145,7 +275,7 @@
 }
 
 .sheet dd {
-  padding: 14px 16px;
+  font-size: 1.08rem;
   line-height: 1.5;
 }
 
@@ -171,30 +301,64 @@
   font-size: 1.08rem;
 }
 
-@media (max-width: 900px) {
-  .phaseNum,
-  .phaseBody,
+@media (max-width: 1080px) {
   .sheetIntro,
-  .sheet {
+  .sheetAside {
     grid-column: 1 / -1;
   }
 
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile e tablet: niente pannello fermo, una progressione verticale
+   fase → disegno → descrizione */
+@media (max-width: 900px) {
+  .process {
+    display: block;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .phase,
+  .phase:last-child {
+    min-height: 0;
+    padding: 32px 0 56px;
+  }
+
   .phaseNum {
+    font-family: inherit;
     font-size: 6rem;
+    font-weight: 780;
+    font-variation-settings: "wdth" 62;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+  }
+
+  .phaseFig {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+    margin: 8px 0 4px;
+  }
+
+  .phaseFig svg {
+    aspect-ratio: 460 / 330;
+    height: auto;
+  }
+
+  .phaseFig figcaption {
+    color: var(--ink-soft);
+    font-size: var(--fs-micro);
   }
 }
 
 @media (max-width: 560px) {
-  .sheet > div {
+  .sheet {
     grid-template-columns: 1fr;
-  }
-
-  .sheet dt {
-    border-right: 0;
-    padding-bottom: 4px;
-  }
-
-  .sheet dd {
-    padding-top: 0;
   }
 }

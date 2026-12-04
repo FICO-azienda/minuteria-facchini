@@ -254,3 +254,28 @@ Quattro famiglie di transizione, nient'altro:
   tecnico, le voci di dettaglio da 0,74 a 0,8 rem; spazio fra le sezioni
   ridotto a `clamp(88px, 10.5vw, 168px)`.
 - **Sipario fotografico**: l'etichetta della foto compare con la foto, non prima.
+
+### Pagina Approccio: il processo disegnato (revisione del 4/12/2026)
+
+Le quattro fasi sono accompagnate da un unico disegno tecnico che evolve con
+la lettura: **una geometria di studio**, una piastra forata con due asole in
+assonometria isometrica (`components/approccio/ProcessDrawing`). Non è un
+prodotto a catalogo e lo dichiara («Geometria di studio · schema
+illustrativo»): l'unico pezzo fotografato in archivio (la piastra per la
+subacquea) è visibile solo in parte e senza misure, ridisegnarlo vorrebbe dire
+inventarne la geometria.
+
+| Fase | Stato del disegno |
+| --- | --- |
+| 01 Ascoltare | linee guida, punti di riferimento, contorno appena iniziato |
+| 02 Progettare | contorno chiuso, fori e asole, quote con soli simboli (L, H, Ø) |
+| 03 Realizzare | spessore e superficie (titanio e ghiaccio, senza riflessi) |
+| 04 Perfezionare | smusso perimetrale e segno di revisione «A» sull'asola modificata |
+
+Desktop (> 900 px): disegno fermo a sinistra (sticky) con il numero della fase
+attiva e quattro tratti di avanzamento; testi a destra. La fase attiva è
+l'ultima il cui inizio supera la metà dello schermo (`ProcessScroll`): solo
+stato, nessun blocco né snap, reversibile. Mobile e tablet: niente pannello
+fermo, per ogni fase numero → titolo → disegno nello stato della fase →
+testo. Con `prefers-reduced-motion` gli stati cambiano senza transizioni;
+senza JavaScript il pannello mostra il pezzo finito. Solo SVG e CSS.

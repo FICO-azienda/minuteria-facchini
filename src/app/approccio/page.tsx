@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { PageHero } from "@/components/layout/PageHero";
+import { ProcessDrawing } from "@/components/approccio/ProcessDrawing";
+import { ProcessScroll } from "@/components/approccio/ProcessScroll";
+import { Button } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { Lines } from "@/components/ui/Lines";
 import { phases } from "@/content/method";
@@ -62,19 +65,47 @@ export default function ApproccioPage() {
         </div>
       </section>
 
-      <section className={`wrap ${styles.phases}`} aria-labelledby="fasi-title">
+      <section className={`wrap ${styles.process}`} aria-labelledby="fasi-title">
         <h2 id="fasi-title" className="visually-hidden">
           Le quattro fasi
         </h2>
-        {phases.map((p) => (
-          <article key={p.n} className={styles.phase} aria-labelledby={`fase-${p.n}`} data-chapter>
-            <div className={styles.phaseNum} aria-hidden="true">
-              {p.n}
-            </div>
-            <div className={styles.phaseBody}>
+
+        {/* Desktop: il disegno resta sul posto e cambia con la fase che si legge */}
+        <div id="process-stage" className={styles.stage} aria-hidden="true" data-reveal="fade">
+          <div className={styles.stageNums}>
+            {phases.map((p, i) => (
+              <span key={p.n} className={styles.stageNum} data-n={i + 1}>
+                {p.n}
+              </span>
+            ))}
+          </div>
+          <div className={styles.stageDrawing}>
+            <ProcessDrawing uid="stage" />
+          </div>
+          <div className={styles.stageFoot}>
+            <ol className={styles.progress} role="list">
+              {phases.map((p) => (
+                <li key={p.n} />
+              ))}
+            </ol>
+            <p className={`label ${styles.stageNote}`}>Geometria di studio · schema illustrativo</p>
+          </div>
+        </div>
+
+        <div className={styles.steps}>
+          {phases.map((p, i) => (
+            <article key={p.n} className={styles.phase} aria-labelledby={`fase-${p.n}`} data-phase={i + 1} data-chapter>
+              <p className={styles.phaseNum} aria-hidden="true">
+                {p.n}
+              </p>
               <h3 id={`fase-${p.n}`} className={`display ${styles.verb}`} data-reveal="up">
                 {p.verb}
               </h3>
+              {/* Mobile: lo stesso disegno, fermo nello stato di questa fase */}
+              <figure className={styles.phaseFig} aria-hidden="true" data-reveal="fade">
+                <ProcessDrawing uid={`f${i + 1}`} step={(i + 1) as 1 | 2 | 3 | 4} />
+                {i === 0 ? <figcaption className="label">Geometria di studio · schema illustrativo</figcaption> : null}
+              </figure>
               <p className={`lede ${styles.lead}`} data-reveal="up">
                 {p.lead}
               </p>
@@ -86,26 +117,39 @@ export default function ApproccioPage() {
                   <li key={a}>{a}</li>
                 ))}
               </ul>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
+        <ProcessScroll stageId="process-stage" />
       </section>
 
       <section className={`${styles.sheetSection}`} aria-labelledby="scheda-title">
         <div className={`wrap ${styles.sheetWrap}`}>
           <div className={styles.sheetIntro}>
             <p className="label">Scheda di partenza</p>
-            <h2 id="scheda-title" className={`display ${styles.sheetTitle}`}>
-              Che cosa ci serve <em>per iniziare.</em>
+            <h2 id="scheda-title" className={`display ${styles.sheetTitle}`} data-reveal="lines">
+              <Lines
+                lines={[
+                  <>Che cosa ci serve</>,
+                  <>
+                    <em>per iniziare.</em>
+                  </>,
+                ]}
+              />
             </h2>
+          </div>
+          <div className={styles.sheetAside} data-reveal="up">
             <p>
               Non devi avere tutte le risposte. Queste sono le informazioni che ci aiutano a capire il pezzo: quelle che
               ancora non conosci, le definiamo insieme.
             </p>
+            <Button href="/contatti/#modulo" variant="text">
+              Modulo di richiesta
+            </Button>
           </div>
           <dl className={styles.sheet}>
             {sheet.map((r, i) => (
-              <div key={r.k}>
+              <div key={r.k} data-reveal="up" style={{ ["--delay" as string]: `${(i % 3) * 90}ms` }}>
                 <dt>
                   <span className={styles.sheetN}>{String(i + 1).padStart(2, "0")}</span>
                   {r.k}

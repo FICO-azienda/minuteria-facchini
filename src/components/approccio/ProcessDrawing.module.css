@@ -1,0 +1,206 @@
+/*
+ * Stato di base = disegno completo (fase 4). Gli stati 1–3 tolgono strati.
+ * Così senza JavaScript, o se lo stato non è impostato, si vede il pezzo finito.
+ */
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+.svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.construct path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: var(--stroke);
+}
+
+.construct .point {
+  stroke: var(--accent);
+}
+
+.side path {
+  fill: var(--titanium);
+  stroke: var(--ink);
+  stroke-width: var(--stroke);
+}
+
+.side .fill {
+  stroke: none;
+}
+
+.side .wall {
+  fill: none;
+}
+
+.side {
+  transform: translate(0, var(--t));
+}
+
+.top path {
+  stroke: none;
+}
+
+.faceA {
+  stop-color: var(--white);
+}
+
+.faceB {
+  stop-color: var(--porcelain-deep);
+}
+
+.faceC {
+  stop-color: var(--ice);
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke);
+}
+
+.chamfer path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke);
+  opacity: 0.35;
+}
+
+.dims path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: var(--stroke);
+}
+
+.dims .head {
+  fill: var(--ink-soft);
+  stroke: none;
+}
+
+.dims text,
+.revText {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--ink-soft);
+}
+
+.rev .revShape {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke-mark);
+}
+
+.revLeader {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--stroke);
+}
+
+.revMark {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: var(--stroke);
+}
+
+.rev .revText {
+  font-size: 10px;
+  fill: var(--accent);
+}
+
+.construct {
+  opacity: 0.14;
+}
+
+/* ---------- Stati ---------- */
+
+/* 03 · Realizzare: il volume c'è, i dettagli non ancora */
+[data-step="3"] .construct {
+  opacity: 0.18;
+}
+
+[data-step="3"] .dims {
+  opacity: 0.3;
+}
+
+[data-step="3"] .chamfer,
+[data-step="3"] .rev {
+  opacity: 0;
+}
+
+/* 02 · Progettare: disegno completo e quotato, ancora senza materia */
+[data-step="2"] .construct {
+  opacity: 0.45;
+}
+
+[data-step="1"] .side,
+[data-step="2"] .side {
+  opacity: 0;
+  transform: translate(0, 0);
+}
+
+[data-step="1"] .top,
+[data-step="2"] .top,
+[data-step="1"] .chamfer,
+[data-step="2"] .chamfer,
+[data-step="1"] .rev,
+[data-step="2"] .rev {
+  opacity: 0;
+}
+
+/* 01 · Ascoltare: linee guida, punti, un contorno appena iniziato */
+[data-step="1"] .construct {
+  opacity: 0.6;
+}
+
+[data-step="1"] .edge,
+[data-step="1"] .feature {
+  opacity: 0;
+}
+
+[data-step="1"] .dims {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .construct,
+  .top,
+  .chamfer,
+  .dims,
+  .rev {
+    transition: opacity 700ms ease;
+  }
+
+  .side {
+    transition:
+      opacity 600ms ease,
+      transform 900ms var(--ease-out);
+  }
+
+  /* Il contorno si chiude tratto per tratto, poi arrivano le lavorazioni */
+  .edge,
+  .feature {
+    transition: opacity 450ms ease;
+    transition-delay: calc(var(--i) * 60ms);
+  }
+
+  [data-step="1"] .edge,
+  [data-step="1"] .feature {
+    transition-delay: 0ms;
+  }
+
+  /* La materia arriva dopo che il disegno si è chiuso */
+  [data-step="3"] .top,
+  [data-step="3"] .side {
+    transition-delay: 150ms;
+  }
+
+  [data-step="4"] .chamfer,
+  [data-step="4"] .rev {
+    transition-delay: 200ms;
+  }
+}
