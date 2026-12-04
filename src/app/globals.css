@@ -298,7 +298,7 @@ p {
 
   /* L'etichetta di provenienza compare con la foto, non sul riquadro vuoto */
   .js [data-reveal="wipe"] .img-tag {
-    transition: opacity 400ms ease calc(var(--delay, 0ms) + 600ms);
+    transition: opacity 400ms ease calc(var(--delay, 0ms) + 900ms);
   }
 
   .js [data-reveal="wipe"]:not(.is-in) .img-tag {
