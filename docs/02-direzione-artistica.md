@@ -141,3 +141,25 @@ Storia, competenze e settori completi sono nelle rispettive pagine.
   `transform`, `opacity`, `clip-path`.
 - `prefers-reduced-motion: reduce` → tutto visibile e fermo. Senza JS → tutto
   visibile.
+
+### Ritmo dello scroll (revisione del 4/12/2026)
+
+Un solo momento narrativo dominante alla volta, senza mai bloccare lo scroll.
+Quattro famiglie di transizione, nient'altro:
+
+| Famiglia | Dove | Come |
+| --- | --- | --- |
+| **Ingresso editoriale** | titoli, testi, etichette, quote | `data-reveal` up / lines / draw: salita di 24 px, 700 ms (righe 850 ms, 80 ms tra una riga e l'altra), easing morbido |
+| **Ingresso fotografico** | foto e ritratti | `data-reveal="wipe"`: sipario di 1000 ms; la didascalia (e la cornice del ritratto) arriva con la foto, non prima |
+| **Capitolo narrativo** | capitoli di Azienda, fasi di Approccio, Intro e Metodo in home | `data-chapter` (`ChapterFocus`): il capitolo è pieno quando il suo contenuto attraversa la linea di lettura (42% dello schermo); quello in arrivo e quello superato si attenuano fino a 0,3 (0,6 sul telefono). Solo opacità legata alla posizione: reversibile, identica avanti e indietro |
+| **Hero e mosaico** | panorama della home | animazione dedicata, invariata |
+
+- `data-reveal-group`: su schermi ≥ 901 px foto e testo affiancati entrano
+  insieme (90 ms l'uno dall'altro), così il titolo non anticipa la sua
+  foto. Sul telefono, dove sono impilati, ognuno entra quando lo si raggiunge.
+- Reti di sicurezza: un elemento già superato (scroll veloce, salto a
+  un'ancora) viene mostrato subito; in fondo alla pagina si mostra tutto; un
+  capitolo con il focus da tastiera torna sempre pieno.
+- Spazio verticale: `--section` = `clamp(80px, 10vw, 168px)`; ridotti i
+  vuoti fra Intro e Metodo in home, fra i settori e intorno alle quote di
+  Approccio. Nessun `min-height` aggiunto per separare le sezioni.

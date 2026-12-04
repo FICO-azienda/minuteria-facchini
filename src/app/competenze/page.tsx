@@ -54,7 +54,7 @@ export default function CompetenzePage() {
       <div className={styles.list}>
         {capabilities.map((c, i) => (
           <section key={c.slug} id={c.slug} className={`wrap ${styles.cap}`} data-flip={i % 2 === 1 || undefined}
-            aria-labelledby={`${c.slug}-t`}>
+            aria-labelledby={`${c.slug}-t`} data-reveal-group>
             <div className={styles.media} data-reveal="wipe">
               <Picture id={c.image} sizes="(max-width: 900px) 100vw, 55vw" fill />
               <OriginTag id={c.image} />

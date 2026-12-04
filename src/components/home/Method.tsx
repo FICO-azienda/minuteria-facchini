@@ -7,7 +7,7 @@ import styles from "./Method.module.css";
 export function Method() {
   return (
     <section className={styles.section} aria-labelledby="method-title">
-      <div className="wrap">
+      <div className="wrap" data-chapter>
         <SectionHead
           id="method-title"
           label="Approccio"

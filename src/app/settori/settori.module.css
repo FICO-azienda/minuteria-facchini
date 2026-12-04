@@ -47,7 +47,7 @@
 }
 
 .sector {
-  padding: clamp(80px, 10vw, 160px) 0;
+  padding: clamp(64px, 8.5vw, 136px) 0;
   scroll-margin-top: var(--header-h);
 }
 

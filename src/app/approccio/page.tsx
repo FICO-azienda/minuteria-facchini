@@ -48,7 +48,7 @@ export default function ApproccioPage() {
       />
 
       <section className={`on-dark ${styles.statement}`} aria-label="La nostra filosofia">
-        <div className={`wrap ${styles.statementInner}`}>
+        <div className={`wrap ${styles.statementInner}`} data-chapter>
           <p className={`display ${styles.big}`} data-reveal="lines">
             <Lines
               lines={[
@@ -68,7 +68,7 @@ export default function ApproccioPage() {
           Le quattro fasi
         </h2>
         {phases.map((p, i) => (
-          <article key={p.n} className={styles.phase} aria-labelledby={`fase-${p.n}`}>
+          <article key={p.n} className={styles.phase} aria-labelledby={`fase-${p.n}`} data-chapter>
             <div className={styles.phaseNum} aria-hidden="true">
               {p.n}
             </div>
@@ -119,7 +119,7 @@ export default function ApproccioPage() {
         </div>
       </section>
 
-      <section className={`wrap ${styles.promise}`} aria-labelledby="promessa-title">
+      <section className={`wrap ${styles.promise}`} aria-labelledby="promessa-title" data-chapter>
         <h2 id="promessa-title" className={`display ${styles.promiseTitle}`}>
           Un interlocutore diretto, <em>dall’inizio alla fine.</em>
         </h2>

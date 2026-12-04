@@ -1,5 +1,5 @@
 .section {
-  padding: var(--section) 0 calc(var(--section) * 0.7);
+  padding: var(--section) 0 calc(var(--section) * 0.45);
 }
 
 .actions {

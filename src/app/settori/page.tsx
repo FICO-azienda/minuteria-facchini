@@ -64,7 +64,7 @@ export default function SettoriPage() {
             className={`${styles.sector} ${i === 0 ? `on-dark ${styles.lead}` : ""}`}
             aria-labelledby={`${s.slug}-t`}
           >
-            <div className={`wrap ${styles.inner}`}>
+            <div className={`wrap ${styles.inner}`} data-reveal-group>
               <header className={styles.head}>
                 <span className={styles.num}>
                   <SectorGlyph sector={s.key} className={styles.glyph} />

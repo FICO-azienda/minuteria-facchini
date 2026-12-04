@@ -7,7 +7,7 @@ import styles from "./Intro.module.css";
 export function Intro() {
   return (
     <section className={styles.section} aria-labelledby="intro-title">
-      <div className="wrap">
+      <div className="wrap" data-chapter>
         <SectionHead
           id="intro-title"
           label="Il nostro mestiere"

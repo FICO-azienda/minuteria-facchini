@@ -38,13 +38,18 @@
   --gutter: clamp(16px, 2vw, 32px);
   --pad: clamp(16px, 4.2vw, 72px);
   --max: 1680px;
-  --section: clamp(88px, 12vw, 200px);
+  --section: clamp(80px, 10vw, 168px);
   --header-h: 76px;
 
   /* Movimento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur: 900ms;
+  /* Tre famiglie di ingresso: testo (fade + 24 px), titoli (righe da una
+     maschera), foto (sipario). Più brevi di prima, senza rimbalzi. */
+  --dur: 700ms;
+  --dur-lines: 850ms;
+  --dur-wipe: 1000ms;
+  --rise: 24px;
 
   color-scheme: light;
 }
@@ -259,7 +264,7 @@ p {
 
   .js [data-reveal="up"]:not(.is-in) {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(var(--rise));
   }
 
   .js [data-reveal="fade"]:not(.is-in) {
@@ -271,7 +276,7 @@ p {
   .js [data-reveal="wipe"] > :first-child,
   .js [data-reveal="wipe-x"] > :first-child {
     clip-path: inset(0 0 0 0);
-    transition: clip-path 1200ms var(--ease-in-out);
+    transition: clip-path var(--dur-wipe) var(--ease-in-out);
     transition-delay: var(--delay, 0ms);
   }
 
@@ -284,7 +289,7 @@ p {
   }
 
   .js [data-reveal="wipe"] figcaption {
-    transition: opacity 800ms ease 600ms;
+    transition: opacity 600ms ease calc(var(--delay, 0ms) + 500ms);
   }
 
   .js [data-reveal="wipe"]:not(.is-in) figcaption {
@@ -301,8 +306,8 @@ p {
 
   .js [data-reveal="lines"] .line > span {
     display: block;
-    transition: transform 1100ms var(--ease-out);
-    transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+    transition: transform var(--dur-lines) var(--ease-out);
+    transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 80ms);
   }
 
   .js [data-reveal="lines"]:not(.is-in) .line > span {
@@ -324,6 +329,21 @@ p {
 
 [data-reveal="lines"] .line {
   display: block;
+}
+
+/* ---------- Regia dei capitoli ----------
+   ChapterFocus scrive --chapter-o in base alla posizione: il capitolo sulla
+   linea di lettura è pieno, quelli in arrivo o in uscita sono attenuati.
+   Il focus da tastiera riporta sempre il capitolo in primo piano. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-chapter] {
+    opacity: var(--chapter-o, 1);
+    transition: opacity 160ms linear;
+  }
+
+  .js [data-chapter]:focus-within {
+    opacity: 1;
+  }
 }
 
 /* Etichetta di provenienza delle immagini */

@@ -49,7 +49,7 @@ export default function AziendaPage() {
       />
 
       <section className={`wrap ${styles.chapters}`} aria-label="La storia">
-        <article className={styles.chapter}>
+        <article className={styles.chapter} data-chapter>
           <p className={`label ${styles.n}`}>01 · Le origini</p>
           <h2 className={`display ${styles.h}`} data-reveal="lines">
             <Lines lines={[<>Un mestiere</>, <><em>nato nel metallo.</em></>]} />
@@ -63,7 +63,7 @@ export default function AziendaPage() {
           </div>
         </article>
 
-        <article className={`${styles.chapter} ${styles.quoteChapter}`}>
+        <article className={`${styles.chapter} ${styles.quoteChapter}`} data-chapter>
           <p className={`label ${styles.n}`}>02 · L’ingegno</p>
           <h2 className={`display ${styles.h}`} data-reveal="lines">
             <Lines lines={[<>Quando lo strumento</>, <>non esisteva,</>, <><em>lo inventava.</em></>]} />
@@ -81,7 +81,7 @@ export default function AziendaPage() {
           </div>
         </article>
 
-        <article className={`${styles.chapter} ${styles.withImage}`}>
+        <article className={`${styles.chapter} ${styles.withImage}`} data-chapter data-reveal-group>
           <div className={styles.chapterBody}>
             <p className={`label ${styles.n}`}>03 · Il testimone</p>
             <h2 className={`display ${styles.h}`} data-reveal="lines">
@@ -106,12 +106,12 @@ export default function AziendaPage() {
         </article>
       </section>
 
-      <section className={`on-dark ${styles.sea}`} aria-labelledby="mare-title">
-        <div className={styles.seaMedia}>
+      <section className={`on-dark ${styles.sea}`} aria-labelledby="mare-title" data-reveal-group>
+        <div className={styles.seaMedia} data-reveal="wipe">
           <Picture id="settori/subacquea-apnea" sizes="(max-width: 900px) 100vw, 50vw" fill />
           <OriginTag id="settori/subacquea-apnea" />
         </div>
-        <div className={styles.seaText}>
+        <div className={styles.seaText} data-chapter>
           <p className="label">04 · Il mare</p>
           <h2 id="mare-title" className={`display ${styles.seaTitle}`} data-reveal="lines">
             <Lines lines={[<>Una passione</>, <>diventata</>, <><em>un mercato.</em></>]} />
@@ -133,7 +133,7 @@ export default function AziendaPage() {
         </div>
       </section>
 
-      <section className={`wrap ${styles.today}`} aria-labelledby="oggi-title">
+      <section className={`wrap ${styles.today}`} aria-labelledby="oggi-title" data-chapter>
         <div className={styles.todayHead}>
           <p className={`label ${styles.n}`}>05 · Oggi</p>
           <h2 id="oggi-title" className={`display ${styles.h}`} data-reveal="lines">
