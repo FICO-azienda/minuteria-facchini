@@ -30,7 +30,7 @@ const bootScript = `(function(){try{
 var r=document.documentElement;if(!r.classList.contains('js')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var m=document.querySelector('[data-mosaic]'),c=m&&m.querySelector('[data-center]');if(!c)return;
 var s=Math.max(innerWidth/c.offsetWidth,innerHeight/c.offsetHeight)*1.002;
-var st=document.createElement('style');st.textContent='[data-mosaic]{--s:'+s+';--zi:1.18;--label-o:0}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='[data-mosaic]{--s:'+s+';--e:0;--zi:1.18;--label-o:0}';document.head.appendChild(st);
 }catch(e){}})();`;
 
 export function Panorama() {

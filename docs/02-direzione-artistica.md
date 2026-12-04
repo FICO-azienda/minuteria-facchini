@@ -109,6 +109,10 @@ Technoprobe, The Boring Company):
    subacquea, difesa, cererie, soccorso, industria). Lo scroll resta nativo:
    la sezione è alta 3,3 schermi e il mosaico resta fermo mentre la si
    attraversa. Con il movimento ridotto o senza JavaScript il mosaico è statico.
+   Il mosaico finale occupa circa il 96% della larghezza (margini 12–36 px,
+   spazi tra le foto 6–14 px, angoli arrotondati 8–13 px, costanti durante
+   tutto lo zoom); le proporzioni delle foto si adattano allo schermo
+   (revisione del 4/12/2026, riferimento: HII).
 2. **Il nostro mestiere** — due righe e due link (storia, competenze).
 3. **Metodo** — il righello con le quattro fasi.
 4. **CTA finale** — «Hai un componente da realizzare?»

@@ -10,6 +10,7 @@
 }
 
 .stage {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,15 +38,24 @@
   display: none;
 }
 
-/* ---------- Mosaico 3×3 ---------- */
+/* ---------- Mosaico 3×3 ----------
+   Il mosaico riempie quasi tutta la larghezza (margini di 12–36 px) e
+   l'altezza libera fra l'header e la riga di quota. Le proporzioni delle
+   foto si adattano allo schermo entro un intervallo (--ta-min … --ta-max),
+   così sugli schermi bassi le foto diventano più panoramiche invece di
+   rimpicciolire. cqw = larghezza della scena, senza la barra di scorrimento. */
 .mosaic {
-  --g: clamp(8px, 1.1vw, 18px);
-  --ta: 1.5;
-  --tw: min(
-    calc((100vw - 2 * var(--pad) - 2 * var(--g)) / 3),
-    calc((100svh - 2 * var(--header-h) - 2 * var(--g)) / 3 * var(--ta))
-  );
-  --th: calc(var(--tw) / var(--ta));
+  --m: clamp(12px, 1.9cqw, 36px);
+  --g: clamp(6px, 0.85cqw, 14px);
+  --r: clamp(8px, 0.8cqw, 13px);
+  --top: var(--header-h);
+  --bottom: clamp(44px, 6svh, 64px);
+  --ta-max: 2.1;
+  --ta-min: 1.3;
+  --fw: calc((100cqw - 2 * var(--m) - 2 * var(--g)) / 3);
+  --fh: calc((100svh - var(--top) - var(--bottom) - 2 * var(--g)) / 3);
+  --tw: min(var(--fw), calc(var(--fh) * var(--ta-max)));
+  --th: min(var(--fh), calc(var(--tw) / var(--ta-min)));
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, var(--tw));
@@ -55,15 +65,25 @@
   transform-origin: 50% 50%;
 }
 
+/* Schermi verticali (tablet): foto quasi quadrate */
 @media (max-aspect-ratio: 1/1) {
   .mosaic {
-    --ta: 0.78;
+    --ta-max: 1.1;
+    --ta-min: 0.7;
   }
 }
 
+/* Telefoni: foto verticali, il mosaico occupa tutta l'altezza libera */
 @media (max-aspect-ratio: 3/4) {
   .mosaic {
-    --ta: 0.64;
+    --ta-max: 0.8;
+    --ta-min: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .mosaic {
+    --bottom: 60px;
   }
 }
 
@@ -71,7 +91,11 @@
   position: relative;
   display: block;
   overflow: hidden;
+  /* Il raggio è diviso per la scala: durante lo zoom gli angoli restano
+     sempre di 8–13 px a schermo, come nel mosaico finale. */
+  border-radius: calc(var(--r) / var(--s, 1));
   background: var(--paper-deep);
+  isolation: isolate;
 }
 
 .tile::after {
@@ -104,15 +128,15 @@
 
 .tileLabel {
   position: absolute;
-  left: clamp(6px, 0.8vw, 12px);
-  right: 6px;
-  bottom: clamp(5px, 0.7vw, 10px);
+  left: clamp(9px, 1cqw, 18px);
+  right: 8px;
+  bottom: clamp(8px, 0.9cqw, 16px);
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 2px 8px;
   color: #fff;
-  font-size: clamp(0.56rem, 0.68vw, 0.72rem);
+  font-size: clamp(0.66rem, 0.72cqw, 0.8rem);
   line-height: 1.3;
   opacity: var(--label-o, 1);
   text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
@@ -138,8 +162,8 @@
   z-index: 3;
   left: calc(var(--cx) * (var(--tw) + var(--g)) - var(--g) / 2);
   top: calc(var(--cy) * (var(--th) + var(--g)) - var(--g) / 2);
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   translate: -50% -50%;
   background:
     linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat,
@@ -152,7 +176,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(100% + clamp(10px, 1.4vw, 20px));
+  top: calc(100% + clamp(10px, 1.2cqw, 18px));
   display: flex;
   align-items: center;
   gap: 24px;
@@ -174,13 +198,7 @@
   }
 
   .below {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .note {
-    text-align: right;
+    gap: 12px;
   }
 }
 
@@ -189,6 +207,13 @@
   :global(html.js) .panorama {
     height: 330svh;
     padding: 0;
+  }
+
+  /* Sul telefono la corsa è più corta: lo zoom non diventa uno scroll infinito */
+  @media (max-width: 640px) {
+    :global(html.js) .panorama {
+      height: 270svh;
+    }
   }
 
   :global(html.js) .stage {
@@ -201,8 +226,12 @@
     gap: 0;
   }
 
+  /* Lo spazio riservato sopra (header) e sotto (quota) non è uguale: a fine
+     corsa il mosaico scende di metà della differenza. --e va da 0 (lago a
+     tutto schermo, perfettamente centrato) a 1 (mosaico finale). */
   :global(html.js) .mosaic {
     grid-area: 1 / 1;
+    transform: translateY(calc((var(--top) - var(--bottom)) / 2 * var(--e, 1))) scale(var(--s, 1));
     will-change: transform;
   }
 

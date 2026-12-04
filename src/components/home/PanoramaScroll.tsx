@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// Curva morbida (sinusoidale): parte e arriva piano, senza accelerazioni brusche a metà.
+const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 
 /**
  * Collega il mosaico della prima schermata allo scroll: la visuale parte dal
@@ -34,6 +35,7 @@ export function PanoramaScroll() {
       if (!motion.matches) {
         mosaic.style.removeProperty("--s");
         mosaic.style.removeProperty("--zi");
+        mosaic.style.removeProperty("--e");
         mosaic.style.removeProperty("--label-o");
         cover.style.removeProperty("opacity");
         section.removeAttribute("data-uncover");
@@ -43,13 +45,18 @@ export function PanoramaScroll() {
       const travel = Math.max(1, section.offsetHeight - window.innerHeight);
       const p = clamp(-rect.top / travel);
 
-      // 0–8%: lago fermo. 8–80%: la visuale si allontana. Poi il mosaico resta.
-      const e = ease(clamp((p - 0.08) / 0.72));
+      // 0–6%: lago fermo. 6–84%: la visuale si allontana. Poi il mosaico resta.
+      const e = ease(clamp((p - 0.06) / 0.78));
       const s = Math.exp((1 - e) * Math.log(s0));
       mosaic.style.setProperty("--s", s.toFixed(4));
+      mosaic.style.setProperty("--e", e.toFixed(4));
       mosaic.style.setProperty("--zi", (1 + 0.18 * (1 - e)).toFixed(4));
-      mosaic.style.setProperty("--label-o", clamp((p - 0.62) / 0.16).toFixed(3));
+      mosaic.style.setProperty("--label-o", clamp((p - 0.64) / 0.18).toFixed(3));
       cover.style.opacity = (1 - clamp((p - 0.04) / 0.16)).toFixed(3);
+
+      // La quota sotto il mosaico sta nell'ultimo 8% dello schermo, dove
+      // l'observer generale non la rivela: la tracciamo con le etichette.
+      if (p > 0.7) section.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => el.classList.add("is-in"));
 
       // Finché il lago copre tutto lo schermo l'header resta chiaro.
       const covered = s * center.offsetWidth >= window.innerWidth - 1 && s * center.offsetHeight >= window.innerHeight - 1;
