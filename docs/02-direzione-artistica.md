@@ -279,3 +279,28 @@ stato, nessun blocco né snap, reversibile. Mobile e tablet: niente pannello
 fermo, per ogni fase numero → titolo → disegno nello stato della fase →
 testo. Con `prefers-reduced-motion` gli stati cambiano senza transizioni;
 senza JavaScript il pannello mostra il pezzo finito. Solo SVG e CSS.
+
+### Settori — quattro atti (dicembre 2026)
+
+Messaggio: non siamo specializzati in un mercato ma in un mestiere, la
+minuteria metallica, che mettiamo al servizio di ambiti diversi. Gli ambiti
+mostrati sono applicazioni possibili, non elenchi di clienti.
+
+| Atto | Contenuto | Comportamento |
+| --- | --- | --- |
+| 01 Antitesi | «Il nostro settore?» → «Non ne abbiamo uno.» + testo | solo tipografia su fondo chiaro; entrata breve (opacità e piccola risalita, maschera per riga) |
+| 02 Dimostrazione | «Mondi diversi.» / «Esigenze diverse.» / «Un mestiere capace di adattarsi.» alternate a sei scene | inquadrature diverse (tutta larghezza, incorniciata, ravvicinata, panoramica); la prima si allarga entrando, le altre con il sipario del sistema di reveal; leggero spostamento della foto dentro la cornice |
+| 03 Ribaltamento | «Le applicazioni cambiano. / Il nostro mestiere resta.» + macro del componente + quattro voci (forma, dimensioni, materiale, lavorazione) | desktop: contenitore alto 210vh con pannello sticky; l'ultima scena si stringe verso la posizione del macro e sfuma, poi arrivano macro e titolo riga per riga |
+| 04 Invito | «Il prossimo settore potrebbe essere il tuo.» + un solo pulsante verso Contatti | reveal standard |
+
+Le immagini sono contenitori neutri (`content/settori.ts`): `SETTORI_SCENA_01`…`06`
+e `SETTORI_COMPONENTE_MACRO`, ciascuno con formato desktop e mobile. Per
+sostituirli: aggiungere la foto all'archivio (`npm run images`), poi impostare
+`image` (e se serve `focus` per il ritaglio) nello slot. Le ancore delle scene
+(`#subacquea`, `#sport-invernali`, `#sicurezza-e-soccorso`, `#difesa`,
+`#cererie`, `#altre-applicazioni`) restano quelle usate dal mosaico in homepage.
+
+Movimento: tutto è legato alla posizione (`ScrollProgress` scrive `--p`),
+solo `transform`, `opacity` e `clip-path`; nessun blocco dello scroll né snap,
+tutto reversibile. Sotto i 900 px, con `prefers-reduced-motion` o senza
+JavaScript la pagina è una sequenza verticale con tutti i contenuti visibili.

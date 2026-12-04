@@ -1,0 +1,61 @@
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  background: var(--paper-deep);
+}
+
+/* La foto (o il segnaposto) è leggermente più grande del contenitore:
+   lo spazio serve al movimento lento legato allo scroll (--p) */
+.pic,
+.placeholder {
+  position: absolute;
+  inset: -4% 0;
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 6%));
+}
+
+.pic :global(img) {
+  display: block;
+}
+
+.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  /* filetto interno: si capisce che è un contenitore, non una foto */
+  box-shadow: inset 0 0 0 var(--stroke) var(--line-strong);
+  background: var(--paper-deep);
+}
+
+.media[data-dark] {
+  background: var(--night);
+}
+
+.media[data-dark] .placeholder {
+  background: var(--night);
+  color: var(--titanium);
+  box-shadow: inset 0 0 0 var(--stroke) var(--line-on-dark);
+}
+
+.slot {
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+
+.meta {
+  font-size: var(--fs-micro);
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .media {
+    aspect-ratio: var(--ratio-m);
+  }
+}
